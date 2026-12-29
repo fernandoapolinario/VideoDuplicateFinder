@@ -7,6 +7,36 @@
 
 ---
 
+## 📸 Telas
+
+> Os vídeos das imagens são fictícios, criados apenas para demonstração.
+
+### Tela principal
+Escolha a pasta, ajuste a análise e veja todos os vídeos encontrados.
+
+![Tela principal com a lista de vídeos analisados](./docs/screenshots/tela-principal.png)
+
+### Possíveis duplicados
+Cada par mostra a similaridade de imagem e de áudio, com a sugestão de qual cópia manter.
+
+![Lista de pares duplicados com a cópia sugerida para manter](./docs/screenshots/duplicados-claro.png)
+
+### Comparação lado a lado
+Reproduza as duas cópias em sincronia antes de decidir.
+
+![Dois vídeos reproduzidos lado a lado](./docs/screenshots/comparacao.png)
+
+### Upscale de vídeo
+Amplie a resolução de um trecho ou do vídeo inteiro e compare com o original.
+
+![Comparação entre o vídeo original e o ampliado](./docs/screenshots/upscale.png)
+
+### Tema escuro
+
+![Lista de duplicados no tema escuro](./docs/screenshots/duplicados-escuro.png)
+
+---
+
 ## 🚀 Download
 
 ### 📦 Versão Release v2.0
