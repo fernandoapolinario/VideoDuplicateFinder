@@ -1,0 +1,325 @@
+﻿using System.Diagnostics;
+using System.IO;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using VideoDuplicateFinder.Models;
+using VideoDuplicateFinder.Services;
+
+namespace VideoDuplicateFinder.Views;
+
+public partial class VideoComparisonWindow : Window
+{
+    private readonly FfmpegPreviewPlayer _previewA = new();
+    private readonly FfmpegPreviewPlayer _previewB = new();
+    private readonly DispatcherTimer _playbackTimer;
+    private readonly string _videoAPath;
+    private readonly string _videoBPath;
+    private readonly TimeSpan _commonDuration;
+    private Stopwatch _playbackClock = new();
+    private byte[]? _latestFrameA;
+    private byte[]? _latestFrameB;
+    private int _frameVersionA;
+    private int _frameVersionB;
+    private int _displayedVersionA;
+    private int _displayedVersionB;
+    private TimeSpan _playbackPosition;
+    private VideoFile? _videoToDelete;
+    private bool _isPlaying;
+    private bool _isScrubbing;
+    private bool _resumeAfterScrub;
+
+    public VideoFile? DeletedVideo { get; private set; }
+
+    public bool ContinueToNext { get; private set; }
+
+    public VideoComparisonWindow(DuplicateGroup group)
+    {
+        InitializeComponent();
+        DataContext = group;
+
+        var firstVideo = group.Videos[0];
+        var secondVideo = group.Videos[1];
+        _videoAPath = firstVideo.FullPath;
+        _videoBPath = secondVideo.FullPath;
+        _commonDuration = firstVideo.Duration <= secondVideo.Duration
+            ? firstVideo.Duration
+            : secondVideo.Duration;
+
+        VideoAName.Text = firstVideo.FileName;
+        VideoAInfo.Text = $"{firstVideo.FileSizeFormatted}  •  {firstVideo.DurationFormatted}  •  {firstVideo.Resolution}";
+        VideoBName.Text = secondVideo.FileName;
+        VideoBInfo.Text = $"{secondVideo.FileSizeFormatted}  •  {secondVideo.DurationFormatted}  •  {secondVideo.Resolution}";
+
+        PlaybackSlider.Maximum = Math.Max(1, _commonDuration.TotalSeconds);
+        DurationText.Text = FormatTime(_commonDuration);
+
+        _previewA.FrameReady += frame =>
+        {
+            Interlocked.Exchange(ref _latestFrameA, frame);
+            Interlocked.Increment(ref _frameVersionA);
+        };
+        _previewB.FrameReady += frame =>
+        {
+            Interlocked.Exchange(ref _latestFrameB, frame);
+            Interlocked.Increment(ref _frameVersionB);
+        };
+        _previewA.PlaybackFailed += error =>
+            Dispatcher.BeginInvoke(new Action(() => PlaybackStatus.Text = $"Vídeo A: {error}"));
+        _previewB.PlaybackFailed += error =>
+            Dispatcher.BeginInvoke(new Action(() => PlaybackStatus.Text = $"Vídeo B: {error}"));
+
+        _playbackTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(100)
+        };
+        _playbackTimer.Tick += PlaybackTimer_Tick;
+        Loaded += async (_, _) => await StartPlaybackAsync(TimeSpan.Zero, true);
+        Closed += async (_, _) =>
+        {
+            _playbackTimer.Stop();
+            await Task.WhenAll(
+                _previewA.DisposeAsync().AsTask(),
+                _previewB.DisposeAsync().AsTask());
+        };
+    }
+
+    private async Task StartPlaybackAsync(TimeSpan position, bool realtime)
+    {
+        _playbackTimer.Stop();
+        _isPlaying = false;
+        _playbackClock.Stop();
+        await StopPreviewPlayersAsync();
+
+        _playbackPosition = TimeSpan.FromSeconds(Math.Clamp(
+            position.TotalSeconds,
+            0,
+            Math.Max(0, _commonDuration.TotalSeconds)));
+        Interlocked.Exchange(ref _latestFrameA, null);
+        Interlocked.Exchange(ref _latestFrameB, null);
+        _displayedVersionA = Volatile.Read(ref _frameVersionA);
+        _displayedVersionB = Volatile.Read(ref _frameVersionB);
+        VideoAFrame.Source = null;
+        VideoBFrame.Source = null;
+        PlaybackSlider.Value = _playbackPosition.TotalSeconds;
+        CurrentTimeText.Text = FormatTime(_playbackPosition);
+        PlaybackStatus.Text = "Carregando pré-visualização com FFmpeg...";
+
+        try
+        {
+            await Task.WhenAll(
+                _previewA.StartAsync(_videoAPath, _playbackPosition, realtime),
+                _previewB.StartAsync(_videoBPath, _playbackPosition, realtime));
+
+            _isPlaying = realtime;
+            if (realtime)
+                _playbackClock.Restart();
+            else
+                _playbackClock.Reset();
+
+            _playbackTimer.Start();
+            PlaybackSlider.IsEnabled = _commonDuration > TimeSpan.Zero;
+            PlaybackStatus.Text = realtime
+                ? "Reproduzindo os dois vídeos via FFmpeg."
+                : "Pré-visualização pausada.";
+        }
+        catch (Exception ex)
+        {
+            await StopPreviewPlayersAsync();
+            PlaybackStatus.Text = $"Não foi possível iniciar a pré-visualização: {ex.Message}";
+        }
+    }
+
+    private async Task StopPreviewPlayersAsync() =>
+        await Task.WhenAll(_previewA.StopAsync(), _previewB.StopAsync());
+
+    private void PlaybackTimer_Tick(object? sender, EventArgs e)
+    {
+        DisplayLatestFrames();
+
+        if (_isScrubbing)
+            return;
+
+        if (_isPlaying)
+        {
+            _playbackPosition += _playbackClock.Elapsed;
+            _playbackClock.Restart();
+
+            if (_playbackPosition >= _commonDuration)
+            {
+                _playbackPosition = _commonDuration;
+                _isPlaying = false;
+                _playbackClock.Stop();
+                _playbackTimer.Stop();
+                _ = StopPreviewPlayersAsync();
+                PlaybackStatus.Text = "Reprodução concluída.";
+            }
+        }
+
+        PlaybackSlider.Value = Math.Clamp(
+            _playbackPosition.TotalSeconds,
+            PlaybackSlider.Minimum,
+            PlaybackSlider.Maximum);
+        CurrentTimeText.Text = FormatTime(_playbackPosition);
+    }
+
+    private void DisplayLatestFrames()
+    {
+        int versionA = Volatile.Read(ref _frameVersionA);
+        byte[]? frameA = Volatile.Read(ref _latestFrameA);
+        if (frameA is not null && versionA != _displayedVersionA)
+        {
+            VideoAFrame.Source = CreateFrame(frameA);
+            _displayedVersionA = versionA;
+        }
+
+        int versionB = Volatile.Read(ref _frameVersionB);
+        byte[]? frameB = Volatile.Read(ref _latestFrameB);
+        if (frameB is not null && versionB != _displayedVersionB)
+        {
+            VideoBFrame.Source = CreateFrame(frameB);
+            _displayedVersionB = versionB;
+        }
+    }
+
+    private static BitmapSource CreateFrame(byte[] frame)
+    {
+        var bitmap = BitmapSource.Create(
+            FfmpegPreviewPlayer.FrameWidth,
+            FfmpegPreviewPlayer.FrameHeight,
+            96,
+            96,
+            PixelFormats.Bgra32,
+            null,
+            frame,
+            FfmpegPreviewPlayer.FrameWidth * 4);
+        bitmap.Freeze();
+        return bitmap;
+    }
+
+    private void PlaybackSlider_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _isScrubbing = true;
+        _resumeAfterScrub = _isPlaying;
+    }
+
+    private async void PlaybackSlider_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e) =>
+        await SeekBothAsync();
+
+    private async void PlaybackSlider_PreviewKeyUp(
+        object sender,
+        System.Windows.Input.KeyEventArgs e)
+    {
+        if (!_isScrubbing)
+            _resumeAfterScrub = _isPlaying;
+        await SeekBothAsync();
+    }
+
+    private async Task SeekBothAsync()
+    {
+        bool resume = _resumeAfterScrub;
+        await StartPlaybackAsync(TimeSpan.FromSeconds(PlaybackSlider.Value), resume);
+        _isScrubbing = false;
+    }
+
+    private static string FormatTime(TimeSpan time) =>
+        time.TotalHours >= 1
+            ? time.ToString(@"h\:mm\:ss")
+            : time.ToString(@"mm\:ss");
+
+    private void DeleteVideoA_Checked(object sender, RoutedEventArgs e) =>
+        SelectVideoForDeletion(((DuplicateGroup)DataContext).Videos[0]);
+
+    private void DeleteVideoB_Checked(object sender, RoutedEventArgs e) =>
+        SelectVideoForDeletion(((DuplicateGroup)DataContext).Videos[1]);
+
+    private void SelectVideoForDeletion(VideoFile video)
+    {
+        _videoToDelete = video;
+        DeleteAndNextButton.IsEnabled = true;
+        PlaybackStatus.Text = $"Selecionado para envio à Lixeira: {video.FileName}";
+    }
+
+    private void SkipToNext_Click(object sender, RoutedEventArgs e)
+    {
+        ContinueToNext = true;
+        DialogResult = true;
+    }
+
+    private async void DeleteAndNext_Click(object sender, RoutedEventArgs e)
+    {
+        var videoToDelete = _videoToDelete;
+        if (videoToDelete is null)
+            return;
+
+        var confirmation = System.Windows.MessageBox.Show(
+            this,
+            $"Deseja enviar este arquivo para a Lixeira?\n\n{videoToDelete.FullPath}",
+            "Confirmar envio à Lixeira",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+
+        if (confirmation != MessageBoxResult.Yes)
+            return;
+
+        DeleteAndNextButton.IsEnabled = false;
+
+        try
+        {
+            _playbackTimer.Stop();
+            _isPlaying = false;
+            await StopPreviewPlayersAsync();
+            Microsoft.VisualBasic.FileIO.FileSystem.DeleteFile(
+                videoToDelete.FullPath,
+                Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs,
+                Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
+
+            DeletedVideo = videoToDelete;
+            ContinueToNext = true;
+            DialogResult = true;
+        }
+        catch (Exception ex)
+        {
+            PlaybackStatus.Text = $"Não foi possível enviar o arquivo à Lixeira: {ex.Message}";
+            System.Windows.MessageBox.Show(
+                this,
+                PlaybackStatus.Text,
+                "Falha ao remover arquivo",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+            DeleteAndNextButton.IsEnabled = true;
+        }
+    }
+
+    private async void Play_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isPlaying)
+            return;
+
+        await StartPlaybackAsync(_playbackPosition, true);
+    }
+
+    private async void Pause_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isPlaying)
+        {
+            _playbackPosition += _playbackClock.Elapsed;
+            _playbackClock.Stop();
+        }
+        _isPlaying = false;
+        _playbackTimer.Stop();
+        await StopPreviewPlayersAsync();
+        PlaybackStatus.Text = "Reprodução pausada.";
+    }
+
+    private async void Restart_Click(object sender, RoutedEventArgs e) =>
+        await StartPlaybackAsync(TimeSpan.Zero, true);
+
+    private async void Close_Click(object sender, RoutedEventArgs e)
+    {
+        await StopPreviewPlayersAsync();
+        Close();
+    }
+}

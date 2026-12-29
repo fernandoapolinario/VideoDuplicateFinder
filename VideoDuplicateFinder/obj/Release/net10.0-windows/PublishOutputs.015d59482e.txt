@@ -1,0 +1,6 @@
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.2\VideoDuplicateFinder.exe
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.2\VideoDuplicateFinder.dll
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.2\VideoDuplicateFinder.deps.json
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.2\VideoDuplicateFinder.runtimeconfig.json
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.2\VideoDuplicateFinder.pdb
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.2\CommunityToolkit.Mvvm.dll

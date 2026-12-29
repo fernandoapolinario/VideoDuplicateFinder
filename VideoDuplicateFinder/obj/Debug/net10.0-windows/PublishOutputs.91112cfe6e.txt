@@ -1,0 +1,8 @@
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.1\VideoDuplicateFinder.exe
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.1\VideoDuplicateFinder.dll
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.1\VideoDuplicateFinder.deps.json
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.1\VideoDuplicateFinder.runtimeconfig.json
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.1\VideoDuplicateFinder.pdb
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.1\CommunityToolkit.Mvvm.dll
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.1\SixLabors.ImageSharp.dll
+C:\GIT\VideoDuplicateFinder\VideoDuplicateFinder\publish_v2.1\System.IO.Hashing.dll

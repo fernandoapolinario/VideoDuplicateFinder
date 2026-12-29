@@ -1,0 +1,65 @@
+﻿using System.Windows;
+using VideoDuplicateFinder.ViewModels;
+using Forms = System.Windows.Forms;
+
+namespace VideoDuplicateFinder;
+
+public partial class MainWindow : Window
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private void SelectFolder_Click(object sender, RoutedEventArgs e)
+    {
+        using var dialog = new Forms.FolderBrowserDialog();
+
+        dialog.Description = "Selecione a pasta que contém os vídeos";
+
+        if (dialog.ShowDialog() == Forms.DialogResult.OK)
+        {
+            if (DataContext is MainViewModel vm)
+            {
+                vm.SelectedFolder = dialog.SelectedPath;
+            }
+        }
+    }
+
+    private void CompareVideos_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement
+            { DataContext: VideoDuplicateFinder.Models.DuplicateGroup group } ||
+            group.Videos.Count < 2 ||
+            DataContext is not MainViewModel viewModel)
+        {
+            return;
+        }
+
+        int startIndex = viewModel.DuplicateGroups.IndexOf(group);
+        if (startIndex < 0)
+            return;
+
+        var pendingGroups = new Queue<VideoDuplicateFinder.Models.DuplicateGroup>(
+            viewModel.DuplicateGroups.Skip(startIndex));
+
+        while (pendingGroups.Count > 0)
+        {
+            var nextGroup = pendingGroups.Dequeue();
+            if (!viewModel.DuplicateGroups.Contains(nextGroup) || nextGroup.Videos.Count < 2)
+                continue;
+
+            var comparisonWindow = new VideoDuplicateFinder.Views.VideoComparisonWindow(nextGroup)
+            {
+                Owner = this
+            };
+
+            bool? shouldContinue = comparisonWindow.ShowDialog();
+            if (shouldContinue != true || !comparisonWindow.ContinueToNext)
+                break;
+
+            if (comparisonWindow.DeletedVideo is { } deletedVideo)
+                viewModel.RemoveVideoFromDuplicateResults(deletedVideo.FullPath);
+        }
+    }
+}

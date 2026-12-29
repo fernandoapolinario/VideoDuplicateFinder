@@ -1,0 +1,132 @@
+﻿
+using VideoDuplicateFinder.Models;
+
+namespace VideoDuplicateFinder.Services;
+
+public class DuplicateDetectionService
+{
+    private readonly PerceptualHashService _hashService = new();
+    private readonly AudioFingerprintComparisonService _audioService = new();
+
+    public (double Overall, double? Visual, double? Audio) CompareDetailed(
+        VideoFingerprint first,
+        VideoFingerprint second,
+        bool compareVisual,
+        bool compareAudio)
+    {
+        if (!compareVisual && !compareAudio)
+            return (0, null, null);
+
+        if (first.Duration.TotalSeconds <= 0 ||
+            second.Duration.TotalSeconds <= 0)
+            return (0, null, null);
+
+        double durationRatio =
+            Math.Min(
+                first.Duration.TotalSeconds,
+                second.Duration.TotalSeconds) /
+            Math.Max(
+                first.Duration.TotalSeconds,
+                second.Duration.TotalSeconds);
+
+        if (durationRatio < 0.85)
+            return (0, null, null);
+
+        double? visual = null;
+        double? audio = null;
+
+        if (compareVisual &&
+            first.Frames.Count > 0 &&
+            second.Frames.Count > 0)
+        {
+            visual = CompareVisual(first, second);
+        }
+
+        if (compareAudio &&
+            !string.IsNullOrWhiteSpace(first.AudioFingerprint) &&
+            !string.IsNullOrWhiteSpace(second.AudioFingerprint))
+        {
+            audio = _audioService.Compare(
+                first.AudioFingerprint,
+                second.AudioFingerprint);
+        }
+
+        double overall;
+
+        if (visual.HasValue && audio.HasValue)
+        {
+            overall = visual.Value * 0.60 +
+                      audio.Value * 0.40;
+        }
+        else if (visual.HasValue)
+        {
+            overall = visual.Value;
+        }
+        else if (audio.HasValue)
+        {
+            overall = audio.Value;
+        }
+        else
+        {
+            overall = 0;
+        }
+
+        return (overall, visual, audio);
+    }
+
+    public double Compare(
+        VideoFingerprint first,
+        VideoFingerprint second,
+        bool compareVisual,
+        bool compareAudio)
+    {
+        return CompareDetailed(
+            first,
+            second,
+            compareVisual,
+            compareAudio).Overall;
+    }
+
+    private double CompareVisual(
+        VideoFingerprint first,
+        VideoFingerprint second)
+    {
+        double firstToSecond = CompareTimeline(first, second);
+        double secondToFirst = CompareTimeline(second, first);
+
+        return (firstToSecond + secondToFirst) / 2.0;
+    }
+
+    private double CompareTimeline(
+        VideoFingerprint source,
+        VideoFingerprint target)
+    {
+        double totalSimilarity = 0;
+
+        foreach (var sourceFrame in source.Frames)
+        {
+            double sourcePosition =
+                sourceFrame.PositionSeconds /
+                source.Duration.TotalSeconds;
+
+            var closestFrame = target.Frames
+                .OrderBy(frame =>
+                {
+                    double targetPosition =
+                        frame.PositionSeconds /
+                        target.Duration.TotalSeconds;
+
+                    return Math.Abs(sourcePosition - targetPosition);
+                })
+                .First();
+
+            double similarity = _hashService.CalculateSimilarity(
+                sourceFrame.Hash,
+                closestFrame.Hash);
+
+            totalSimilarity += similarity;
+        }
+
+        return totalSimilarity / source.Frames.Count;
+    }
+}

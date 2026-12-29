@@ -1,0 +1,47 @@
+﻿
+namespace VideoDuplicateFinder.Models;
+
+public class VideoFile
+{
+    public string FullPath { get; set; } = string.Empty;
+
+    public string FileName { get; set; } = string.Empty;
+
+    public string Extension { get; set; } = string.Empty;
+
+    public long FileSize { get; set; }
+
+    public TimeSpan Duration { get; set; }
+
+    public int Width { get; set; }
+
+    public int Height { get; set; }
+
+    public string Codec { get; set; } = string.Empty;
+
+    public byte[]? ThumbnailData { get; set; }
+
+    public string Resolution => $"{Width}x{Height}";
+
+    public string DurationFormatted =>
+        Duration.ToString(@"hh\:mm\:ss");
+
+    public string FileSizeFormatted
+    {
+        get
+        {
+            string[] sizes = { "B", "KB", "MB", "GB", "TB" };
+
+            double size = FileSize;
+            int index = 0;
+
+            while (size >= 1024 && index < sizes.Length - 1)
+            {
+                size /= 1024;
+                index++;
+            }
+
+            return $"{size:N2} {sizes[index]}";
+        }
+    }
+}

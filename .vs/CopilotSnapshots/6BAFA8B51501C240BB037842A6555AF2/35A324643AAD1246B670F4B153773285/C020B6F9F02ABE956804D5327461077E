@@ -1,0 +1,159 @@
+﻿# PowerShell Script to generate application icon using .NET
+
+Add-Type -AssemblyName System.Drawing
+
+function New-ApplicationIcon {
+	param(
+		[string]$OutputPath = "icon.ico"
+	)
+
+	# Create a bitmap
+	$bitmap = New-Object System.Drawing.Bitmap(256, 256)
+	$graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+	$graphics.Clear([System.Drawing.Color]::White)
+
+	# Enable anti-aliasing for smooth graphics
+	$graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+	$graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAlias
+
+	# Create colors
+	$primaryColor = [System.Drawing.Color]::FromArgb(49, 94, 202)
+	$accentColor = [System.Drawing.Color]::FromArgb(79, 70, 229)
+	$successColor = [System.Drawing.Color]::FromArgb(34, 160, 90)
+	$warningColor = [System.Drawing.Color]::FromArgb(217, 119, 6)
+
+	# Draw gradient background
+	$brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
+		[System.Drawing.Point]::new(0, 0),
+		[System.Drawing.Point]::new(256, 256),
+		$primaryColor,
+		[System.Drawing.Color]::FromArgb(30, 58, 138)
+	)
+	$graphics.FillRectangle($brush, 0, 0, 256, 256)
+	$brush.Dispose()
+
+	# Draw rounded rectangle border
+	$pen = New-Object System.Drawing.Pen($primaryColor, 2)
+	$graphics.DrawRectangle($pen, 10, 10, 236, 236)
+	$pen.Dispose()
+
+	# Draw three video frames
+	$frameWidth = 70
+	$frameHeight = 55
+	$spacing = 8
+
+	# Frame 1
+	$x1 = 20
+	$y1 = 50
+	$rect1 = New-Object System.Drawing.Rectangle($x1, $y1, $frameWidth, $frameHeight)
+	$whiteBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
+	$graphics.FillRectangle($whiteBrush, $rect1)
+	$framePen = New-Object System.Drawing.Pen($accentColor, 2)
+	$graphics.DrawRectangle($framePen, $rect1)
+
+	# Play button on frame 1
+	$playPoints = @(
+		[System.Drawing.Point]::new($x1 + 25, $y1 + 15),
+		[System.Drawing.Point]::new($x1 + 25, $y1 + 40),
+		[System.Drawing.Point]::new($x1 + 50, $y1 + 27)
+	)
+	$playBrush = New-Object System.Drawing.SolidBrush($warningColor)
+	$graphics.FillPolygon($playBrush, $playPoints)
+
+	# Frame 2
+	$x2 = $x1 + $frameWidth + $spacing
+	$y2 = $y1 + 15
+	$rect2 = New-Object System.Drawing.Rectangle($x2, $y2, $frameWidth, $frameHeight)
+	$graphics.FillRectangle($whiteBrush, $rect2)
+	$graphics.DrawRectangle($framePen, $rect2)
+
+	$playPoints2 = @(
+		[System.Drawing.Point]::new($x2 + 25, $y2 + 15),
+		[System.Drawing.Point]::new($x2 + 25, $y2 + 40),
+		[System.Drawing.Point]::new($x2 + 50, $y2 + 27)
+	)
+	$graphics.FillPolygon($playBrush, $playPoints2)
+
+	# Frame 3
+	$x3 = $x2 + $frameWidth + $spacing
+	$y3 = $y1
+	$rect3 = New-Object System.Drawing.Rectangle($x3, $y3, $frameWidth, $frameHeight)
+	$graphics.FillRectangle($whiteBrush, $rect3)
+	$graphics.DrawRectangle($framePen, $rect3)
+
+	$playPoints3 = @(
+		[System.Drawing.Point]::new($x3 + 25, $y3 + 15),
+		[System.Drawing.Point]::new($x3 + 25, $y3 + 40),
+		[System.Drawing.Point]::new($x3 + 50, $y3 + 27)
+	)
+	$graphics.FillPolygon($playBrush, $playPoints3)
+
+	# Draw checkmark (found duplicate indicator)
+	$checkBrush = New-Object System.Drawing.SolidBrush($successColor)
+	$checkRect = New-Object System.Drawing.Rectangle(100, 130, 55, 55)
+	$graphics.FillEllipse($checkBrush, $checkRect)
+
+	# Draw checkmark lines
+	$checkPen = New-Object System.Drawing.Pen([System.Drawing.Color]::White, 3)
+	$checkPen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+	$checkPen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+	$checkPen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+
+	$graphics.DrawLine($checkPen, 112, 158, 118, 165)
+	$graphics.DrawLine($checkPen, 118, 165, 143, 135)
+
+	# Draw lightning bolt (speed indicator)
+	$lightningPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 215, 0), 2)
+	$lightningPoints = @(
+		[System.Drawing.Point]::new(220, 20),
+		[System.Drawing.Point]::new(226, 35),
+		[System.Drawing.Point]::new(220, 38),
+		[System.Drawing.Point]::new(228, 50),
+		[System.Drawing.Point]::new(214, 42),
+		[System.Drawing.Point]::new(220, 40)
+	)
+	$graphics.DrawPolygon($lightningPen, $lightningPoints)
+
+	# Draw text
+	$font = New-Object System.Drawing.Font("Arial", 10, [System.Drawing.FontStyle]::Bold)
+	$textBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
+	$stringFormat = New-Object System.Drawing.StringFormat
+	$stringFormat.Alignment = [System.Drawing.StringAlignment]::Center
+
+	$textRect = New-Object System.Drawing.RectangleF(0, 210, 256, 40)
+	$graphics.DrawString("DUPLICATE", $font, $textBrush, $textRect, $stringFormat)
+
+	# Dispose resources
+	$graphics.Dispose()
+	$whiteBrush.Dispose()
+	$framePen.Dispose()
+	$playBrush.Dispose()
+	$checkPen.Dispose()
+	$lightningPen.Dispose()
+	$textBrush.Dispose()
+	$font.Dispose()
+
+	# Save as ICO
+	$bitmap.Save($OutputPath, [System.Drawing.Imaging.ImageFormat]::Ico)
+	$bitmap.Dispose()
+
+	Write-Host "Generated icon: $OutputPath"
+}
+
+# Main execution
+Write-Host "================================"
+Write-Host "Generating Application Icon"
+Write-Host "================================"
+Write-Host ""
+
+$outputIcon = Join-Path $PSScriptRoot "icon.ico"
+
+try {
+	New-ApplicationIcon -OutputPath $outputIcon
+	Write-Host ""
+	Write-Host "SUCCESS!"
+	Write-Host "Icon saved to: $outputIcon"
+} catch {
+	Write-Host "ERROR: $($_.Exception.Message)"
+	exit 1
+}

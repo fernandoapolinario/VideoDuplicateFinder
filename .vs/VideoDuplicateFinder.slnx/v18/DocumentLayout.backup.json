@@ -1,0 +1,879 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\GIT\\VideoDuplicateFinder\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\frameextractionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\frameextractionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\views\\videocomparisonwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\views\\videocomparisonwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\themes\\darktheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\themes\\darktheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\themes\\lighttheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\themes\\lighttheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\ffmpegpreviewplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\ffmpegpreviewplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\duplicatedetectionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\duplicatedetectionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\models\\duplicategroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\models\\duplicategroup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\audiofingerprintservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\audiofingerprintservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\audiofingerprintcomparisonservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\audiofingerprintcomparisonservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\videofingerprintservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\videofingerprintservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\perceptualhashservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\perceptualhashservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\models\\videofingerprint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\models\\videofingerprint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\videoscannerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\videoscannerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\ffmpegservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\ffmpegservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\models\\videofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\models\\videofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\videoduplicatefinder.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\videoduplicatefinder.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\models\\scansettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\models\\scansettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\helpers\\bytearraytoimagesourceconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\helpers\\bytearraytoimagesourceconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\views\\videocomparisonwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\views\\videocomparisonwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\services\\parallelfingerprintservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\services\\parallelfingerprintservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\PERFORMANCE_IMPROVEMENTS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:PERFORMANCE_IMPROVEMENTS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\OTIMIZACOES_EXPLICADAS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:OTIMIZACOES_EXPLICADAS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\CHANGELOG_PERFORMANCE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CHANGELOG_PERFORMANCE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\GUIA_DE_USO.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GUIA_DE_USO.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\TECHNICAL_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:TECHNICAL_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\README_PERFORMANCE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README_PERFORMANCE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\RELEASE_NOTES.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:RELEASE_NOTES.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\start.bat||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\start.bat||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\INSTALACAO.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:INSTALACAO.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\PROJETO_CONCLUIDO.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:PROJETO_CONCLUIDO.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\icon.svg||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\icon.svg||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\icon_conversion.bat||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\icon_conversion.bat||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\convert-icon.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\convert-icon.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\generate_icon.py||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\generate_icon.py||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\OTIMIZACOES_ADICIONAIS_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:OTIMIZACOES_ADICIONAIS_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\RELEASE_NOTES_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:RELEASE_NOTES_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\GUIA_RAPIDO_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GUIA_RAPIDO_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\RESUMO_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:RESUMO_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\COMO_USAR_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:COMO_USAR_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\README_DOCUMENTACAO_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README_DOCUMENTACAO_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\GIT\\VideoDuplicateFinder\\ENTREGA_FINAL_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ENTREGA_FINAL_v2.1.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\sixlabors.lic||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\sixlabors.lic||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|c:\\git\\videoduplicatefinder\\videoduplicatefinder\\generate-icon.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{7BEC8CE0-1A64-E124-5603-1E0FB350C2A4}|VideoDuplicateFinder\\VideoDuplicateFinder.csproj|solutionrelative:videoduplicatefinder\\generate-icon.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 282,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "CHANGELOG_PERFORMANCE.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\CHANGELOG_PERFORMANCE.md",
+              "RelativeDocumentMoniker": "CHANGELOG_PERFORMANCE.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\CHANGELOG_PERFORMANCE.md",
+              "RelativeToolTip": "CHANGELOG_PERFORMANCE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:48:22.089Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\MainWindow.xaml.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAWwHgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:22:49.704Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrameExtractionService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\FrameExtractionService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\FrameExtractionService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\FrameExtractionService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\FrameExtractionService.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAwwDsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:42:36.774Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\MainWindow.xaml",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\MainWindow.xaml",
+              "RelativeToolTip": "VideoDuplicateFinder\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-21T13:20:44.276Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "GUIA_DE_USO.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\GUIA_DE_USO.md",
+              "RelativeDocumentMoniker": "GUIA_DE_USO.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\GUIA_DE_USO.md",
+              "RelativeToolTip": "GUIA_DE_USO.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:48:55.451Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FfmpegPreviewPlayer.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\FfmpegPreviewPlayer.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\FfmpegPreviewPlayer.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\FfmpegPreviewPlayer.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\FfmpegPreviewPlayer.cs",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAwwI8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T15:31:32.434Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "sixlabors.lic",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\sixlabors.lic",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\sixlabors.lic",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\sixlabors.lic",
+              "RelativeToolTip": "VideoDuplicateFinder\\sixlabors.lic",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|",
+              "WhenOpened": "2026-12-21T16:31:52.263Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Generate-Icon.ps1",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Generate-Icon.ps1",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Generate-Icon.ps1",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Generate-Icon.ps1",
+              "RelativeToolTip": "VideoDuplicateFinder\\Generate-Icon.ps1",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-21T16:31:59.089Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "OTIMIZACOES_EXPLICADAS.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\OTIMIZACOES_EXPLICADAS.md",
+              "RelativeDocumentMoniker": "OTIMIZACOES_EXPLICADAS.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\OTIMIZACOES_EXPLICADAS.md",
+              "RelativeToolTip": "OTIMIZACOES_EXPLICADAS.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:47:52.573Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\App.xaml",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\App.xaml",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\App.xaml",
+              "RelativeToolTip": "VideoDuplicateFinder\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-21T16:28:16.152Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LightTheme.xaml",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Themes\\LightTheme.xaml",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Themes\\LightTheme.xaml",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Themes\\LightTheme.xaml",
+              "RelativeToolTip": "VideoDuplicateFinder\\Themes\\LightTheme.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-21T16:28:20.031Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DarkTheme.xaml",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Themes\\DarkTheme.xaml",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Themes\\DarkTheme.xaml",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Themes\\DarkTheme.xaml",
+              "RelativeToolTip": "VideoDuplicateFinder\\Themes\\DarkTheme.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-21T16:28:20.249Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "TECHNICAL_SUMMARY.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\TECHNICAL_SUMMARY.md",
+              "RelativeDocumentMoniker": "TECHNICAL_SUMMARY.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\TECHNICAL_SUMMARY.md",
+              "RelativeToolTip": "TECHNICAL_SUMMARY.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABECAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:49:40.215Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "README_PERFORMANCE.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\README_PERFORMANCE.md",
+              "RelativeDocumentMoniker": "README_PERFORMANCE.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\README_PERFORMANCE.md",
+              "RelativeToolTip": "README_PERFORMANCE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:50:05.589Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "PERFORMANCE_IMPROVEMENTS.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\PERFORMANCE_IMPROVEMENTS.md",
+              "RelativeDocumentMoniker": "PERFORMANCE_IMPROVEMENTS.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\PERFORMANCE_IMPROVEMENTS.md",
+              "RelativeToolTip": "PERFORMANCE_IMPROVEMENTS.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:46:40.162Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "ENTREGA_FINAL_v2.1.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\ENTREGA_FINAL_v2.1.md",
+              "RelativeDocumentMoniker": "ENTREGA_FINAL_v2.1.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\ENTREGA_FINAL_v2.1.md",
+              "RelativeToolTip": "ENTREGA_FINAL_v2.1.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKEBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T16:07:16.648Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "README_DOCUMENTACAO_v2.1.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\README_DOCUMENTACAO_v2.1.md",
+              "RelativeDocumentMoniker": "README_DOCUMENTACAO_v2.1.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\README_DOCUMENTACAO_v2.1.md",
+              "RelativeToolTip": "README_DOCUMENTACAO_v2.1.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T16:06:18.597Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "COMO_USAR_v2.1.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\COMO_USAR_v2.1.md",
+              "RelativeDocumentMoniker": "COMO_USAR_v2.1.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\COMO_USAR_v2.1.md",
+              "RelativeToolTip": "COMO_USAR_v2.1.md",
+              "ViewState": "AgIAAAkAAAAAAAAAAABBwE4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T16:05:38.09Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "RESUMO_v2.1.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\RESUMO_v2.1.md",
+              "RelativeDocumentMoniker": "RESUMO_v2.1.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\RESUMO_v2.1.md",
+              "RelativeToolTip": "RESUMO_v2.1.md",
+              "ViewState": "AgIAAM4AAAAAAAAAAABBwOYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T16:05:04.639Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "GUIA_RAPIDO_v2.1.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\GUIA_RAPIDO_v2.1.md",
+              "RelativeDocumentMoniker": "GUIA_RAPIDO_v2.1.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\GUIA_RAPIDO_v2.1.md",
+              "RelativeToolTip": "GUIA_RAPIDO_v2.1.md",
+              "ViewState": "AgIAACcAAAAAAAAAAABBwJIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T16:04:34.39Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "RELEASE_NOTES_v2.1.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\RELEASE_NOTES_v2.1.md",
+              "RelativeDocumentMoniker": "RELEASE_NOTES_v2.1.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\RELEASE_NOTES_v2.1.md",
+              "RelativeToolTip": "RELEASE_NOTES_v2.1.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T16:04:12.887Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "OTIMIZACOES_ADICIONAIS_v2.1.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\OTIMIZACOES_ADICIONAIS_v2.1.md",
+              "RelativeDocumentMoniker": "OTIMIZACOES_ADICIONAIS_v2.1.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\OTIMIZACOES_ADICIONAIS_v2.1.md",
+              "RelativeToolTip": "OTIMIZACOES_ADICIONAIS_v2.1.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T16:01:18.47Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "generate_icon.py",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\generate_icon.py",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\generate_icon.py",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\generate_icon.py",
+              "RelativeToolTip": "VideoDuplicateFinder\\generate_icon.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-21T15:55:58.143Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Convert-Icon.ps1",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Convert-Icon.ps1",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Convert-Icon.ps1",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Convert-Icon.ps1",
+              "RelativeToolTip": "VideoDuplicateFinder\\Convert-Icon.ps1",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-21T15:53:16.381Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "ICON_CONVERSION.bat",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\ICON_CONVERSION.bat",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\ICON_CONVERSION.bat",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\ICON_CONVERSION.bat",
+              "RelativeToolTip": "VideoDuplicateFinder\\ICON_CONVERSION.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE8SURBVDhPvZJNSwJRGIWfmcaQiH6DEdEHFBEFBe6KoKKoTf8iAlOmgdbipqBf0rKICAuDkj4WERgulL5o06gLx9S53lZJzrVQgh54uXDOuefdvPAXpJReqW00y4xkQAa8RmtoWb2dz4tLKw0vyACWGZaVSkWZ48SVPDpLKvr3scyw1BtWAPfpLIenl9i5PO92jv2DODd3KW\u002BsjlJg6DqOU2JidIjJsWGckoNhKLE6iuMKQbVaQdQENSFwq1VcV3hjdZSCcrmMBsTPk5wkLtA0SF7f4pQ\u002BvFFoVjA\u002BMsja8hw93V0IV/D69sLj8xOx3T1SD2lvXC34YnVhlvmZIIV8gei2Sd628fs7vbGfCwCKRQdDh/VQBJ\u002Bvo\u002Bnl/low0N/HVmiD4PQUO7EovQH15jTL3MyApjotIbNe5f/5BEiOoURWS5r0AAAAAElFTkSuQmCC",
+              "WhenOpened": "2026-12-21T15:53:06.104Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "icon.svg",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\icon.svg",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\icon.svg",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\icon.svg",
+              "RelativeToolTip": "VideoDuplicateFinder\\icon.svg",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKMSURBVDhPjZNLSFRhFMd/3507M/dKPsacsYelWGZZFFJRkdSmNrUoatMiKggSN2YFEUX3MvQiiBYWtFAyggoXPSGyhQuhFrXQFr7GMFOowcZMUO9MM3pPi9Eao6gf/Bcfh3PO/5yPo8jAsqxI5vtvKKXuhMPhK4jInIBlWRH5Bw0NDYOWZUVs264B0DILKEUXCCIpZOIi7uetpHpCxN8GiffU4rrThEIhXzgcXiEidbZtH/5ZQKTV\u002B72oItjSYfG5vxwneoX2/iW80dvxb4ji9D4BIBAIeBsbG4fSOXJWzSR7qpt9D\u002BvWndpTlNXL2HCQ28PXaIuVEB2Dmsp8DiZqyN35FAFiw19IJpPcbmrq0wCq7\u002BvHd5Y\u002B2rMy5y3OcBXmqtccq9rB/uUFKI/GzfZRPhRdBhEQIRgKUlxSAoAm0uqtWNB5Yu\u002Bier5\u002BWOoWbnxAwAwQzDao3lLIobX5ePxemiImroCIzFm\u002BztT7/CPLzi8ej\u002BVxdeyu1nJjgMR3FwDl0fD4dJRHozuWACStjM/TGDlZ50tNqHuxejo\u002B\u002BZPL8wwqCvxUFPhZFfBSbIBMJti0wJjpDpJRQXfjzr6uj9u\u002BtYysCWijA4OPqzeXpVLJtE010zS9cZDM1DTa9ASLmoaOnh4cEYaySsoa30T5Mp5kPD7Ni\u002B5Rtt7qofzqO553jqQHmHExi5p8RcRNsb6y7VWtnm1ecjUdcdM7QClwhQPl8zi3o\u002BiXdREMMwvbtvv0KYfmRJSBtvlVY93O6ujLlc8WdsYcdE1RmutlV3kO20tzcXFRohBFerQ/ccE6c11EJB53xIk7EndmNSnObxIRsSwrMucWUvh2AxiGiWmYGOassjB/0yxzzPzvOWfyAyvlXYiiBFoWAAAAAElFTkSuQmCC",
+              "WhenOpened": "2026-12-21T15:53:01.057Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "PROJETO_CONCLUIDO.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\PROJETO_CONCLUIDO.md",
+              "RelativeDocumentMoniker": "PROJETO_CONCLUIDO.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\PROJETO_CONCLUIDO.md",
+              "RelativeToolTip": "PROJETO_CONCLUIDO.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:52:48.997Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAGUAAAAAAAAAAABBwEYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:52:14.858Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "INSTALACAO.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\INSTALACAO.md",
+              "RelativeDocumentMoniker": "INSTALACAO.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\INSTALACAO.md",
+              "RelativeToolTip": "INSTALACAO.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:51:46.635Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "start.bat",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\start.bat",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\start.bat",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\start.bat",
+              "RelativeToolTip": "VideoDuplicateFinder\\start.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE8SURBVDhPvZJNSwJRGIWfmcaQiH6DEdEHFBEFBe6KoKKoTf8iAlOmgdbipqBf0rKICAuDkj4WERgulL5o06gLx9S53lZJzrVQgh54uXDOuefdvPAXpJReqW00y4xkQAa8RmtoWb2dz4tLKw0vyACWGZaVSkWZ48SVPDpLKvr3scyw1BtWAPfpLIenl9i5PO92jv2DODd3KW\u002BsjlJg6DqOU2JidIjJsWGckoNhKLE6iuMKQbVaQdQENSFwq1VcV3hjdZSCcrmMBsTPk5wkLtA0SF7f4pQ\u002BvFFoVjA\u002BMsja8hw93V0IV/D69sLj8xOx3T1SD2lvXC34YnVhlvmZIIV8gei2Sd628fs7vbGfCwCKRQdDh/VQBJ\u002Bvo\u002Bnl/low0N/HVmiD4PQUO7EovQH15jTL3MyApjotIbNe5f/5BEiOoURWS5r0AAAAAElFTkSuQmCC",
+              "WhenOpened": "2026-12-21T15:51:10.33Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "RELEASE_NOTES.md",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\RELEASE_NOTES.md",
+              "RelativeDocumentMoniker": "RELEASE_NOTES.md",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\RELEASE_NOTES.md",
+              "RelativeToolTip": "RELEASE_NOTES.md",
+              "ViewState": "AgIAAIYAAAAAAAAAAABBwI4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-21T15:51:05.714Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DuplicateDetectionService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\DuplicateDetectionService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\DuplicateDetectionService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\DuplicateDetectionService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\DuplicateDetectionService.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAADwv58AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:43:39.244Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\App.xaml.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\App.xaml.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\App.xaml.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:23:22.529Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ParallelFingerprintService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\ParallelFingerprintService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\ParallelFingerprintService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\ParallelFingerprintService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\ParallelFingerprintService.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAABBwHUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T15:43:34.972Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\ViewModels\\MainViewModel.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAewA0BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:20:32.726Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "VideoComparisonWindow.xaml",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Views\\VideoComparisonWindow.xaml",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Views\\VideoComparisonWindow.xaml",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Views\\VideoComparisonWindow.xaml",
+              "RelativeToolTip": "VideoDuplicateFinder\\Views\\VideoComparisonWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-21T15:16:11.128Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\AssemblyInfo.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\AssemblyInfo.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:31:03.54Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "VideoComparisonWindow.xaml.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Views\\VideoComparisonWindow.xaml.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Views\\VideoComparisonWindow.xaml.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Views\\VideoComparisonWindow.xaml.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Views\\VideoComparisonWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAABBwEUBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T15:16:16.189Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ByteArrayToImageSourceConverter.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Helpers\\ByteArrayToImageSourceConverter.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Helpers\\ByteArrayToImageSourceConverter.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Helpers\\ByteArrayToImageSourceConverter.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Helpers\\ByteArrayToImageSourceConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T15:11:01.622Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DuplicateGroup.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Models\\DuplicateGroup.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Models\\DuplicateGroup.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Models\\DuplicateGroup.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Models\\DuplicateGroup.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:18:44.206Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "VideoFingerprintService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\VideoFingerprintService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\VideoFingerprintService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\VideoFingerprintService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\VideoFingerprintService.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAIwDUAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:43:16.782Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AudioFingerprintService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\AudioFingerprintService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\AudioFingerprintService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\AudioFingerprintService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\AudioFingerprintService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T14:10:12.105Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AudioFingerprintComparisonService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\AudioFingerprintComparisonService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\AudioFingerprintComparisonService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\AudioFingerprintComparisonService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\AudioFingerprintComparisonService.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAkwFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T14:12:10.276Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "VideoFingerprint.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Models\\VideoFingerprint.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Models\\VideoFingerprint.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Models\\VideoFingerprint.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Models\\VideoFingerprint.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:42:25.769Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PerceptualHashService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\PerceptualHashService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\PerceptualHashService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\PerceptualHashService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\PerceptualHashService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:42:56.411Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "FFmpegService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\FFmpegService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\FFmpegService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\FFmpegService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\FFmpegService.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAkwHgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:31:27.653Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "VideoScannerService.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\VideoScannerService.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Services\\VideoScannerService.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Services\\VideoScannerService.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Services\\VideoScannerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIEAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:31:41.472Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "VideoDuplicateFinder",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\VideoDuplicateFinder.csproj",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\VideoDuplicateFinder.csproj",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\VideoDuplicateFinder.csproj",
+              "RelativeToolTip": "VideoDuplicateFinder\\VideoDuplicateFinder.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-21T13:23:03.093Z",
+              "OwnerCaption": "VideoDuplicateFinder"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ScanSettings.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Models\\ScanSettings.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Models\\ScanSettings.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Models\\ScanSettings.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Models\\ScanSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:18:55.919Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "VideoFile.cs",
+              "DocumentMoniker": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Models\\VideoFile.cs",
+              "RelativeDocumentMoniker": "VideoDuplicateFinder\\Models\\VideoFile.cs",
+              "ToolTip": "C:\\GIT\\VideoDuplicateFinder\\VideoDuplicateFinder\\Models\\VideoFile.cs",
+              "RelativeToolTip": "VideoDuplicateFinder\\Models\\VideoFile.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAnwC8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T13:18:18.961Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 118,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

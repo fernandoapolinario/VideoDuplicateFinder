@@ -1,0 +1,172 @@
+﻿using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
+using VideoDuplicateFinder.Models;
+
+namespace VideoDuplicateFinder.Views;
+
+public partial class VideoComparisonWindow : Window
+{
+    private readonly DispatcherTimer _playbackTimer;
+    private bool _videoAReady;
+    private bool _videoBReady;
+    private bool _playbackStarted;
+    private bool _isScrubbing;
+    private TimeSpan _commonDuration;
+
+    public VideoComparisonWindow(DuplicateGroup group)
+    {
+        InitializeComponent();
+        DataContext = group;
+
+        var firstVideo = group.Videos[0];
+        var secondVideo = group.Videos[1];
+        _commonDuration = firstVideo.Duration <= secondVideo.Duration
+            ? firstVideo.Duration
+            : secondVideo.Duration;
+
+        VideoAName.Text = firstVideo.FileName;
+        VideoAInfo.Text = $"{firstVideo.FileSizeFormatted}  •  {firstVideo.DurationFormatted}  •  {firstVideo.Resolution}";
+        VideoBName.Text = secondVideo.FileName;
+        VideoBInfo.Text = $"{secondVideo.FileSizeFormatted}  •  {secondVideo.DurationFormatted}  •  {secondVideo.Resolution}";
+
+        PlaybackSlider.Maximum = Math.Max(1, _commonDuration.TotalSeconds);
+        DurationText.Text = FormatTime(_commonDuration);
+
+        _playbackTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(200)
+        };
+        _playbackTimer.Tick += PlaybackTimer_Tick;
+
+        SetVideoSource(VideoA, firstVideo.FullPath);
+        SetVideoSource(VideoB, secondVideo.FullPath);
+        Closed += (_, _) => _playbackTimer.Stop();
+    }
+
+    private void SetVideoSource(MediaElement player, string path)
+    {
+        if (File.Exists(path))
+        {
+            player.Source = new Uri(path, UriKind.Absolute);
+            return;
+        }
+
+        PlaybackStatus.Text = $"Arquivo não encontrado: {path}";
+    }
+
+    private void Video_MediaOpened(object sender, RoutedEventArgs e)
+    {
+        if (ReferenceEquals(sender, VideoA))
+            _videoAReady = true;
+        else if (ReferenceEquals(sender, VideoB))
+            _videoBReady = true;
+
+        if (!_videoAReady || !_videoBReady)
+            return;
+
+        PlaybackSlider.IsEnabled = _commonDuration > TimeSpan.Zero;
+        _playbackTimer.Start();
+
+        if (!_playbackStarted)
+        {
+            _playbackStarted = true;
+            PlayBoth();
+        }
+    }
+
+    private void PlaybackTimer_Tick(object? sender, EventArgs e)
+    {
+        if (_isScrubbing || !_videoAReady)
+            return;
+
+        PlaybackSlider.Value = Math.Clamp(
+            VideoA.Position.TotalSeconds,
+            PlaybackSlider.Minimum,
+            PlaybackSlider.Maximum);
+        CurrentTimeText.Text = FormatTime(TimeSpan.FromSeconds(PlaybackSlider.Value));
+    }
+
+    private void PlaybackSlider_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _isScrubbing = true;
+    }
+
+    private void PlaybackSlider_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        SeekBoth();
+    }
+
+    private void PlaybackSlider_PreviewKeyUp(object sender, KeyEventArgs e)
+    {
+        SeekBoth();
+    }
+
+    private void SeekBoth()
+    {
+        _isScrubbing = false;
+        var position = TimeSpan.FromSeconds(PlaybackSlider.Value);
+
+        try
+        {
+            if (_videoAReady)
+                VideoA.Position = position;
+            if (_videoBReady)
+                VideoB.Position = position;
+
+            CurrentTimeText.Text = FormatTime(position);
+        }
+        catch (InvalidOperationException ex)
+        {
+            PlaybackStatus.Text = $"Não foi possível alterar a posição dos vídeos: {ex.Message}";
+        }
+    }
+
+    private static string FormatTime(TimeSpan time) =>
+        time.TotalHours >= 1
+            ? time.ToString(@"h\:mm\:ss")
+            : time.ToString(@"mm\:ss");
+
+    private void Play_Click(object sender, RoutedEventArgs e) => PlayBoth();
+
+    private void Pause_Click(object sender, RoutedEventArgs e)
+    {
+        VideoA.Pause();
+        VideoB.Pause();
+        PlaybackStatus.Text = "Reprodução pausada.";
+    }
+
+    private void Restart_Click(object sender, RoutedEventArgs e)
+    {
+        SeekBothToStart();
+        PlayBoth();
+    }
+
+    private void SeekBothToStart()
+    {
+        PlaybackSlider.Value = 0;
+        SeekBoth();
+    }
+
+    private void PlayBoth()
+    {
+        if (!_videoAReady || !_videoBReady)
+        {
+            PlaybackStatus.Text = "Aguardando o carregamento dos dois vídeos...";
+            return;
+        }
+
+        VideoA.Play();
+        VideoB.Play();
+        PlaybackStatus.Text = "Reproduzindo os dois vídeos.";
+    }
+
+    private void Video_MediaFailed(object sender, ExceptionRoutedEventArgs e)
+    {
+        PlaybackStatus.Text = $"Não foi possível reproduzir o vídeo: {e.ErrorException.Message}";
+    }
+
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
+}

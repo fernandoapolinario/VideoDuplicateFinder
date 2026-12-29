@@ -1,0 +1,49 @@
+<UserControl x:Class="VideoDuplicateFinder.Views.RangeBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="24"
+             Focusable="False">
+    <UserControl.Resources>
+        <Style x:Key="HandleStyle" TargetType="Thumb">
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Cursor" Value="SizeWE"/>
+            <Setter Property="Focusable" Value="True"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="Body" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="Transparent" CornerRadius="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
+                            <Rectangle Width="2" Height="8" Fill="{DynamicResource ActionForegroundBrush}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Body" Property="BorderBrush" Value="{DynamicResource PrimaryTextBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Body" Property="BorderBrush" Value="{DynamicResource PrimaryTextBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Canvas x:Name="Surface" SizeChanged="Surface_SizeChanged">
+        <Border x:Name="Track" Canvas.Left="10" Canvas.Top="9" Height="6" CornerRadius="3" Background="{DynamicResource ProgressTrackBrush}"/>
+        <Rectangle x:Name="Selection" Canvas.Top="5" Height="14" Opacity="0.35" Fill="{DynamicResource AccentBrush}" IsHitTestVisible="False"/>
+        <Rectangle x:Name="Played" Canvas.Top="9" Height="6" Fill="{DynamicResource AccentBrush}" IsHitTestVisible="False"/>
+        <!-- As alças ficam do lado de fora do trecho, para nunca se sobreporem. -->
+        <Thumb x:Name="StartHandle" Canvas.Top="1" Style="{StaticResource HandleStyle}" ToolTip="Início do trecho" AutomationProperties.Name="Início do trecho" DragDelta="StartHandle_DragDelta" KeyDown="StartHandle_KeyDown">
+            <Thumb.Tag><CornerRadius>4,0,0,4</CornerRadius></Thumb.Tag>
+        </Thumb>
+        <Thumb x:Name="EndHandle" Canvas.Top="1" Style="{StaticResource HandleStyle}" ToolTip="Fim do trecho" AutomationProperties.Name="Fim do trecho" DragDelta="EndHandle_DragDelta" KeyDown="EndHandle_KeyDown">
+            <Thumb.Tag><CornerRadius>0,4,4,0</CornerRadius></Thumb.Tag>
+        </Thumb>
+        <Rectangle x:Name="Playhead" Canvas.Top="0" Width="2" Height="24" Fill="{DynamicResource PrimaryTextBrush}" IsHitTestVisible="False"/>
+    </Canvas>
+</UserControl>

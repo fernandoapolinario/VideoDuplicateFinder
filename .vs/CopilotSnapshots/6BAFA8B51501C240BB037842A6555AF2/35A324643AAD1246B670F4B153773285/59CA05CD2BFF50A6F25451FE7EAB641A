@@ -1,0 +1,337 @@
+﻿
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Collections.Concurrent;
+using System.Collections.ObjectModel;
+using System.IO;
+using VideoDuplicateFinder.Models;
+using VideoDuplicateFinder.Services;
+
+namespace VideoDuplicateFinder.ViewModels;
+
+public partial class MainViewModel : ObservableObject
+{
+    private readonly VideoScannerService _scanner = new();
+    private readonly VideoFingerprintService _fingerprintService = new();
+    private readonly ParallelFingerprintService _parallelFingerprintService = new();
+    private readonly DuplicateDetectionService _detectionService = new();
+
+    public ObservableCollection<DuplicateGroup> DuplicateGroups { get; } = new();
+
+    public ObservableCollection<VideoFile> Videos { get; } = new();
+
+    private CancellationTokenSource? _cancellationTokenSource;
+
+    [ObservableProperty]
+    private string selectedFolder = string.Empty;
+
+    [ObservableProperty]
+    private bool includeSubfolders = true;
+
+    [ObservableProperty]
+    private bool compareVisual = true;
+
+    [ObservableProperty]
+    private bool compareAudio = true;
+
+    [ObservableProperty]
+    private string sensitivity = "Média";
+
+    [ObservableProperty]
+    private bool isScanning;
+
+    [ObservableProperty]
+    private double progress;
+
+    [ObservableProperty]
+    private bool isProcessingCurrentFile;
+
+    [ObservableProperty]
+    private string currentFileStatus = string.Empty;
+
+    [ObservableProperty]
+    private double currentFileProgress;
+
+    [ObservableProperty]
+    private string statusMessage = "Pronto para analisar.";
+
+    [ObservableProperty]
+    private int totalVideos;
+
+    [ObservableProperty]
+    private int duplicateVideos;
+
+    [ObservableProperty]
+    private long recoverableSpace;
+
+    [ObservableProperty]
+    private int processingCpuPercent = 75;
+
+    [RelayCommand]
+    private async Task StartScanAsync()
+    {
+        if (IsScanning)
+            return;
+
+        if (string.IsNullOrWhiteSpace(SelectedFolder) ||
+            !Directory.Exists(SelectedFolder))
+        {
+            StatusMessage = "Selecione uma pasta válida.";
+            return;
+        }
+
+        if (!CompareVisual && !CompareAudio)
+        {
+            StatusMessage = "Ative pelo menos uma comparação.";
+            return;
+        }
+
+        IsScanning = true;
+        IsProcessingCurrentFile = false;
+        CurrentFileStatus = string.Empty;
+        CurrentFileProgress = 0;
+        Progress = 0;
+
+        TotalVideos = 0;
+        DuplicateVideos = 0;
+        RecoverableSpace = 0;
+
+        Videos.Clear();
+        DuplicateGroups.Clear();
+
+        _cancellationTokenSource = new CancellationTokenSource();
+
+        try
+        {
+            var token = _cancellationTokenSource.Token;
+
+            StatusMessage = "Localizando vídeos...";
+
+            var scanProgress =
+                new Progress<(int Processed, int Total, string Current)>(
+                    report =>
+                    {
+                        CurrentFileStatus =
+                            $"Metadados lidos {report.Processed}/{report.Total}: {report.Current}";
+
+                        Progress = report.Total > 0
+                            ? report.Processed * 20.0 / report.Total
+                            : 0;
+
+                        StatusMessage = "Lendo metadados dos vídeos...";
+                    });
+
+            var results = await _scanner.ScanFolderAsync(
+                SelectedFolder,
+                IncludeSubfolders,
+                scanProgress,
+                token);
+
+            IsProcessingCurrentFile = false;
+            CurrentFileStatus = string.Empty;
+
+            foreach (var video in results)
+                Videos.Add(video);
+
+            TotalVideos = Videos.Count;
+
+            if (TotalVideos == 0)
+            {
+                StatusMessage = "Nenhum vídeo encontrado.";
+                Progress = 100;
+                return;
+            }
+
+            var fingerprints = new List<VideoFingerprint>();
+
+            StatusMessage = "Gerando fingerprints...";
+
+            var fingerprintProgress = new Progress<(int Index, VideoFingerprint? Fingerprint, bool IsComplete)>(
+                report =>
+                {
+                    if (report.IsComplete)
+                    {
+                        IsProcessingCurrentFile = false;
+                        return;
+                    }
+
+                    if (report.Index >= 0 && report.Index < Videos.Count)
+                    {
+                        IsProcessingCurrentFile = true;
+                        int fileNumber = report.Index + 1;
+                        string fileName = Videos[report.Index].FileName;
+                        CurrentFileStatus = $"Arquivo {fileNumber}/{Videos.Count}: {fileName}";
+                        Progress = 20 + ((report.Index + 1.0) / Videos.Count * 50);
+                    }
+                });
+
+            var generatedFingerprints = await _parallelFingerprintService.GenerateAllAsync(
+                Videos.ToList(),
+                12,
+                ProcessingCpuPercent,
+                token,
+                fingerprintProgress);
+
+            foreach (var fingerprint in generatedFingerprints)
+            {
+                bool hasVisual = fingerprint.Frames.Count > 0;
+                bool hasAudio = !string.IsNullOrWhiteSpace(fingerprint.AudioFingerprint);
+
+                if ((CompareVisual && hasVisual) || (CompareAudio && hasAudio))
+                {
+                    fingerprints.Add(fingerprint);
+                }
+            }
+
+            StatusMessage = "Comparando fingerprints...";
+
+            int totalPairs = fingerprints.Count * (fingerprints.Count - 1) / 2;
+            int processedPairs = 0;
+            var pairsLock = new object();
+
+            double threshold = Sensitivity switch
+            {
+                "Alta" => 0.92,
+                "Média" => 0.85,
+                "Abrangente" => 0.75,
+                _ => 0.85
+            };
+
+            var videosByPath = Videos.ToDictionary(
+                video => video.FullPath,
+                StringComparer.OrdinalIgnoreCase);
+
+            var duplicateGroups = new ConcurrentBag<DuplicateGroup>();
+            var comparisonPairs = new List<(int i, int j)>();
+
+            for (int i = 0; i < fingerprints.Count; i++)
+            {
+                for (int j = i + 1; j < fingerprints.Count; j++)
+                {
+                    comparisonPairs.Add((i, j));
+                }
+            }
+
+            var parallelOptions = new ParallelOptions
+            {
+                CancellationToken = token,
+                MaxDegreeOfParallelism = CalculateThreadCount(ProcessingCpuPercent)
+            };
+
+            await Parallel.ForEachAsync(comparisonPairs, parallelOptions, async (pair, ct) =>
+            {
+                var comparison = _detectionService.CompareDetailed(
+                    fingerprints[pair.i],
+                    fingerprints[pair.j],
+                    CompareVisual,
+                    CompareAudio);
+
+                if (comparison.Overall >= threshold)
+                {
+                    var group = new DuplicateGroup
+                    {
+                        Videos =
+                        {
+                            videosByPath[fingerprints[pair.i].VideoPath],
+                            videosByPath[fingerprints[pair.j].VideoPath]
+                        },
+                        Similarity = comparison.Overall,
+                        VisualSimilarity = comparison.Visual,
+                        AudioSimilarity = comparison.Audio
+                    };
+
+                    duplicateGroups.Add(group);
+                }
+
+                lock (pairsLock)
+                {
+                    processedPairs++;
+                    Progress = totalPairs > 0
+                        ? 70 + processedPairs * 30.0 / totalPairs
+                        : 100;
+                }
+
+                await Task.Yield();
+            });
+
+            foreach (var group in duplicateGroups)
+            {
+                DuplicateGroups.Add(group);
+            }
+
+            DuplicateVideos = DuplicateGroups
+                .SelectMany(group => group.Videos)
+                .Select(video => video.FullPath)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Count();
+
+            StatusMessage =
+                $"Concluído! {TotalVideos} vídeos analisados. " +
+                $"{DuplicateGroups.Count} pares suspeitos encontrados.";
+        }
+        catch (OperationCanceledException)
+        {
+            StatusMessage = "Análise cancelada.";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Erro: {ex.Message}";
+        }
+        finally
+        {
+            IsProcessingCurrentFile = false;
+            _cancellationTokenSource?.Dispose();
+            _cancellationTokenSource = null;
+
+            IsScanning = false;
+        }
+    }
+
+    public void RemoveVideoFromDuplicateResults(string fullPath)
+    {
+        var video = Videos.FirstOrDefault(item =>
+            string.Equals(item.FullPath, fullPath, StringComparison.OrdinalIgnoreCase));
+
+        if (video is not null)
+        {
+            Videos.Remove(video);
+            TotalVideos = Videos.Count;
+        }
+
+        var relatedGroups = DuplicateGroups
+            .Where(group => group.Videos.Any(item =>
+                string.Equals(item.FullPath, fullPath, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+
+        foreach (var group in relatedGroups)
+            DuplicateGroups.Remove(group);
+
+            DuplicateVideos = DuplicateGroups
+                .SelectMany(group => group.Videos)
+                .Select(item => item.FullPath)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Count();
+        }
+
+        private static int CalculateThreadCount(int cpuPercent)
+        {
+            int processorCount = Environment.ProcessorCount;
+
+            if (cpuPercent <= 0)
+                return 1;
+
+            if (cpuPercent >= 100)
+                return processorCount;
+
+            int threads = Math.Max(1, (processorCount * cpuPercent) / 100);
+            return Math.Min(threads, processorCount);
+        }
+
+        [RelayCommand]
+        private void CancelScan()
+    {
+        _cancellationTokenSource?.Cancel();
+
+        StatusMessage = "Cancelando análise...";
+    }
+}

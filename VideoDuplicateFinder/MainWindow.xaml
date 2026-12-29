@@ -1,0 +1,913 @@
+﻿<Window x:Class="VideoDuplicateFinder.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:services="clr-namespace:VideoDuplicateFinder.Services"
+        xmlns:vm="clr-namespace:VideoDuplicateFinder.ViewModels"
+        xmlns:views="clr-namespace:VideoDuplicateFinder.Views"
+        xmlns:helpers="clr-namespace:VideoDuplicateFinder.Helpers"
+        Title="Video Duplicate Finder"
+        Height="860"
+        Width="1320"
+        MinHeight="700"
+        MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Icon="Resources/app.ico"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="Segoe UI"
+        Foreground="{DynamicResource PrimaryTextBrush}">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <!-- Mesmo desenho de icon.svg e Resources/app.ico. -->
+        <DrawingImage x:Key="AppLogo">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing>
+                        <GeometryDrawing.Brush>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Offset="0" Color="#6C93FF"/>
+                                <GradientStop Offset="1" Color="#2747B0"/>
+                            </LinearGradientBrush>
+                        </GeometryDrawing.Brush>
+                        <GeometryDrawing.Geometry>
+                            <RectangleGeometry Rect="0,0,256,256" RadiusX="58" RadiusY="58"/>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#A8C0FF" Geometry="M 104,46 H 198 A 20,20 0 0 1 218,66 V 132 A 20,20 0 0 1 198,152 V 106 A 32,32 0 0 0 166,74 H 84 V 66 A 20,20 0 0 1 104,46 Z"/>
+                    <GeometryDrawing Brush="White">
+                        <GeometryDrawing.Geometry>
+                            <RectangleGeometry Rect="38,90,144,120" RadiusX="22" RadiusY="22"/>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#2747B0" Geometry="M 94,124 L 138,150 L 94,176 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="#2747B0" Thickness="12" LineJoin="Round"/>
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <helpers:ByteArrayToImageSourceConverter x:Key="ByteArrayToImageSourceConverter"/>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource InputSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox" BasedOn="{StaticResource ThemedComboBox}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsScanning}" Value="True">
+                    <Setter Property="IsEnabled" Value="False"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsScanning}" Value="True">
+                    <Setter Property="IsEnabled" Value="False"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Template" Value="{StaticResource ThemedButtonTemplate}"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLineBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="CanUserSortColumns" Value="True"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="RowBackground" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource AlternateRowBrush}"/>
+            <Setter Property="RowHeight" Value="42"/>
+            <Setter Property="ColumnHeaderHeight" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource GridHeaderBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource GridLineBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Linha de um par de duplicados; Tag verdadeiro destaca o melhor valor. -->
+        <Style x:Key="ComparedDetail" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource BodyTextBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SuggestedKeepBadge" TargetType="Border">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Setter Property="Background" Value="{DynamicResource SuccessSurfaceBrush}"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="7,2"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="ToolTip" Value="Maior resolução; no empate, maior arquivo e depois o mais antigo"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal">
+            <Image Source="{StaticResource AppLogo}" Width="46" Height="46" Margin="0,0,14,0" VerticalAlignment="Center"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Video Duplicate Finder"
+                           FontSize="26"
+                           FontWeight="Bold"
+                            Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="Encontre e revise vídeos semelhantes no seu computador"
+                           Margin="0,4,0,0"
+                           FontSize="13"
+                            Foreground="{DynamicResource MutedBrush}"/>
+            </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <ComboBox x:Name="ThemeSelector"
+                          Width="120"
+                          Height="34"
+                          Margin="0,0,10,0"
+                          SelectedValue="Claro"
+                          SelectedValuePath="Content"
+                          SelectionChanged="ThemeSelector_SelectionChanged"
+                          ToolTip="Escolha o tema da aplicação">
+                    <ComboBoxItem Content="Claro"/>
+                    <ComboBoxItem Content="Escuro"/>
+                </ComboBox>
+                <Border Background="{DynamicResource SuccessSurfaceBrush}"
+                        CornerRadius="14"
+                        Padding="13,8">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessDotBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="PROCESSAMENTO LOCAL"
+                                   FontSize="10"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource SuccessTextBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0" Padding="0">
+        <TabControl.Resources>
+            <Style x:Key="MainTab" TargetType="TabItem">
+                <Setter Property="Cursor" Value="Hand"/>
+                <!-- Tag: tamanho do texto da aba, sem afetar a fonte do conteúdo. -->
+                <Setter Property="Tag" Value="15"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TabItem">
+                            <Border x:Name="Tab" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,3" Padding="4,0,4,7" Margin="0,0,22,0">
+                                <TextBlock x:Name="Label" Text="{TemplateBinding Header}" FontSize="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Tab" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </TabControl.Resources>
+        <TabItem Header="Duplicados" Style="{StaticResource MainTab}">
+        <Grid Margin="0,14,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20"
+                Margin="0,0,0,18">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsResultsExpanded}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel>
+                <TextBlock Text="NOVA ANÁLISE"
+                           FontSize="11"
+                           FontWeight="Bold"
+                            Foreground="{DynamicResource MutedBrush}"
+                           Margin="0,0,0,12"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             Height="42"
+                             Text="{Binding SelectedFolder, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Pasta que contém os vídeos"/>
+                    <Button Grid.Column="1"
+                            Content="Selecionar pasta"
+                            Margin="10,0,0,0"
+                            Click="SelectFolder_Click"/>
+                </Grid>
+
+                <WrapPanel Margin="0,16,0,0">
+                    <CheckBox Content="Incluir subpastas"
+                              IsChecked="{Binding IncludeSubfolders}"
+                              Margin="0,0,24,0"/>
+                    <CheckBox Content="Comparar imagem"
+                              IsChecked="{Binding CompareVisual}"
+                              Margin="0,0,24,0"/>
+                    <CheckBox Content="Comparar áudio"
+                              IsChecked="{Binding CompareAudio}"
+                              Margin="0,0,28,0"/>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Sensibilidade"
+                                   FontSize="13"
+                                    Foreground="{DynamicResource BodyTextBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,9,0"/>
+                        <ComboBox Width="132"
+                                  Height="34"
+                                  SelectedValue="{Binding Sensitivity}"
+                                  SelectedValuePath="Content">
+                            <ComboBoxItem Content="Alta"/>
+                            <ComboBoxItem Content="Média"/>
+                            <ComboBoxItem Content="Abrangente"/>
+                        </ComboBox>
+                    </StackPanel>
+                </WrapPanel>
+
+                <WrapPanel Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Uso de CPU"
+                                   FontSize="13"
+                                    Foreground="{DynamicResource BodyTextBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,12,0"/>
+                        <Slider Width="200"
+                                Minimum="25"
+                                Maximum="100"
+                                SmallChange="5"
+                                LargeChange="10"
+                                Value="{Binding ProcessingCpuPercent}"
+                                VerticalAlignment="Center"
+                                ToolTip="Percentual de processadores a usar. Em HD mecânico, o limite são 2 vídeos por vez, que é mais rápido."/>
+                        <TextBlock Text="{Binding ProcessingCpuPercent, StringFormat={}{0}%}"
+                                   FontSize="13"
+                                    Foreground="{DynamicResource BodyTextBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0"
+                                   Width="35"
+                                   TextAlignment="Right"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="28,0,0,0" ToolTip="Guarda o resultado de cada vídeo para as próximas análises. Vídeos alterados são analisados de novo.">
+                        <TextBlock Text="{Binding CacheInfo}"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource BodyTextBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0"/>
+                        <Button Content="Alterar pasta..." Click="MoveCache_Click" IsEnabled="{Binding CanMoveCache}" ToolTip="{Binding CacheFolder}" ToolTipService.ShowOnDisabled="True" Height="28" Padding="12,0" FontSize="12" Margin="0,0,8,0"/>
+                        <Button Content="Limpar cache" Command="{Binding ClearCacheCommand}" Height="28" Padding="12,0" FontSize="12"/>
+                    </StackPanel>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <UniformGrid Columns="4" Margin="0,0,0,18">
+                <UniformGrid.Style>
+                    <Style TargetType="UniformGrid">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsResultsExpanded}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </UniformGrid.Style>
+                <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="VÍDEOS ANALISADOS" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
+                        <TextBlock Text="{Binding TotalVideos}" FontSize="25" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,7,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="4,0">
+                    <StackPanel>
+                        <TextBlock Text="PARES SUSPEITOS" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
+                        <TextBlock Text="{Binding DuplicateGroups.Count}" FontSize="25" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" Margin="0,7,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="4,0">
+                    <StackPanel>
+                        <TextBlock Text="ARQUIVOS ENVOLVIDOS" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
+                        <TextBlock Text="{Binding DuplicateVideos}" FontSize="25" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" Margin="0,7,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="ESPAÇO RECUPERÁVEL" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
+                        <TextBlock Text="Cálculo indisponível"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource NeutralBrush}"
+                                   Margin="0,12,0,0"
+                                   ToolTip="O cálculo do espaço recuperável ainda não está implementado."/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Grid.Row="1"
+                    Background="{DynamicResource SurfaceBrush}"
+                     BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="18">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,12">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- IsEnabled explícito: as demais opções são desativadas durante a análise, esta não. -->
+                        <CheckBox Content="Excluir sem perguntar"
+                                  IsEnabled="True"
+                                  IsChecked="{Binding SkipConfirmation, Source={x:Static services:VideoDeletion.Shared}}"
+                                  ToolTip="Os arquivos vão direto para a Lixeira. Em pen drives e pastas de rede, que não têm Lixeira, a pergunta continua."
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,18,0"/>
+                        <Button Content="−" Command="{Binding ZoomOutCommand}" ToolTip="Diminuir os resultados" Width="32" Height="30" Padding="0"/>
+                        <TextBlock Text="{Binding ResultsZoomText}" FontSize="12" Foreground="{DynamicResource BodyTextBrush}" Width="46" TextAlignment="Center" VerticalAlignment="Center"/>
+                        <Button Content="+" Command="{Binding ZoomInCommand}" ToolTip="Aumentar miniaturas e textos dos resultados" Width="32" Height="30" Padding="0"/>
+                        <Button Content="{Binding ExpandLabel}" Command="{Binding ToggleResultsExpandedCommand}" ToolTip="Mostra ou esconde os painéis acima dos resultados" Height="30" Width="148" Padding="0" FontSize="12" Margin="12,0,0,0"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Resultados da análise"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                    Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <TextBlock Text="Revise os arquivos encontrados e os pares com maior similaridade."
+                                   FontSize="12"
+                                    Foreground="{DynamicResource MutedBrush}"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                    </DockPanel>
+
+                    <TabControl Grid.Row="1" Background="{DynamicResource SurfaceBrush}" BorderThickness="0" Foreground="{DynamicResource PrimaryTextBrush}">
+                        <TabControl.LayoutTransform>
+                            <ScaleTransform ScaleX="{Binding ResultsZoom}" ScaleY="{Binding ResultsZoom}"/>
+                        </TabControl.LayoutTransform>
+                        <TabItem Header="Todos os vídeos" Style="{StaticResource MainTab}" Tag="13">
+                            <Grid Margin="0,8,0,0">
+                                <DataGrid x:Name="VideosGrid" ItemsSource="{Binding Videos}">
+                                    <DataGrid.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="Copiar localização dos selecionados"
+                                                      Click="CopySelectedPaths_Click"/>
+                                            <MenuItem Header="Deletar selecionados"
+                                                      Click="DeleteSelectedRows_Click"/>
+                                        </ContextMenu>
+                                    </DataGrid.ContextMenu>
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="NOME DO VÍDEO" Binding="{Binding FileName}" Width="2.5*"/>
+                                        <DataGridTextColumn Header="FORMATO" Binding="{Binding Extension}" Width="*"/>
+                                        <DataGridTextColumn Header="DURAÇÃO" Binding="{Binding DurationFormatted}" Width="*"/>
+                                        <DataGridTextColumn Header="RESOLUÇÃO" Binding="{Binding Resolution}" Width="*"/>
+                                        <DataGridTextColumn Header="TAMANHO" Binding="{Binding FileSizeFormatted}" SortMemberPath="FileSize" Width="*"/>
+                                        <DataGridTextColumn Header="CRIADO EM" Binding="{Binding CreatedAtFormatted}" SortMemberPath="CreatedAt" Width="1.4*" MinWidth="118"/>
+                                        <DataGridTextColumn Header="LOCALIZAÇÃO" Binding="{Binding FolderPath}" Width="2.5*">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Margin" Value="2,0"/>
+                                                    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                                    <Setter Property="ToolTip" Value="{Binding FullPath}"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTemplateColumn Width="112" CanUserResize="False">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Copiar local"
+                                                            Tag="{Binding}"
+                                                            Click="CopyPath_Click"
+                                                            Height="26"
+                                                            Padding="10,0"
+                                                            FontSize="11"
+                                                            Margin="8,0"
+                                                            VerticalAlignment="Center"
+                                                            ToolTip="Copiar o caminho completo do arquivo"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Border Background="{DynamicResource SurfaceBrush}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Videos.Count}" Value="0">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">
+                                        <TextBlock Text="Ainda não há vídeos para mostrar"
+                                                   FontSize="17"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                                   HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Escolha uma pasta e inicie a análise. Os vídeos encontrados aparecerão aqui."
+                                                   TextWrapping="Wrap"
+                                                   TextAlignment="Center"
+                                                   FontSize="13"
+                                                    Foreground="{DynamicResource MutedBrush}"
+                                                   Margin="0,8,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+                        <TabItem Header="Possíveis duplicados" Style="{StaticResource MainTab}" Tag="13">
+                            <Grid Margin="0,8,0,0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal" Margin="2,0,0,8">
+                                    <Button Content="{Binding DeleteSelectedLabel}"
+                                            Click="DeleteSelected_Click"
+                                            IsEnabled="{Binding HasSelection}"
+                                            Height="28"
+                                            Padding="12,0"
+                                            FontSize="12"
+                                            Background="{DynamicResource DangerBrush}"
+                                            Foreground="{DynamicResource DangerForegroundBrush}"
+                                            BorderBrush="{DynamicResource DangerBrush}"
+                                            ToolTip="Enviar à Lixeira todos os vídeos marcados"/>
+                                    <Button Content="Selecionar piores cópias"
+                                            Command="{Binding SelectWorseCopiesCommand}"
+                                            Height="28"
+                                            Padding="12,0"
+                                            FontSize="12"
+                                            Margin="8,0,0,0"
+                                            ToolTipService.ShowOnDisabled="True"
+                                            ToolTip="Marca a pior cópia dos pares com 95% ou mais de similaridade. Nada é deletado. Disponível ao fim da análise."/>
+                                    <Button Content="Limpar seleção"
+                                            Click="ClearSelection_Click"
+                                            IsEnabled="{Binding HasSelection}"
+                                            Height="28"
+                                            Padding="12,0"
+                                            FontSize="12"
+                                            Margin="8,0,0,0"/>
+                                </StackPanel>
+                                <ListBox Grid.Row="1" ItemsSource="{Binding DuplicateGroups}"
+                                         BorderThickness="0"
+                                          Background="{DynamicResource SurfaceBrush}"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                         VirtualizingPanel.ScrollUnit="Pixel"
+                                         VirtualizingPanel.VirtualizationMode="Recycling"
+                                         helpers:SmoothScroll.IsEnabled="True">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="Padding" Value="0"/>
+                                            <Setter Property="Margin" Value="0,0,0,10"/>
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <!-- A lista virtualizada pode guardar a largura anterior ao mudar o zoom. -->
+                                            <Setter Property="Width" Value="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ScrollContentPresenter}}"/>
+                                            <Setter Property="BorderThickness" Value="0"/>
+                                            <Setter Property="Focusable" Value="False"/>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource SurfaceAltBrush}"
+                                                     BorderBrush="{DynamicResource BorderBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="10"
+                                                    Padding="12">
+                                                <Grid>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="100"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Border Grid.Column="0"
+                                                            Background="{DynamicResource SurfaceBrush}"
+                                                             BorderBrush="{DynamicResource BorderBrush}"
+                                                            BorderThickness="1"
+                                                            CornerRadius="8"
+                                                            Padding="8">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="128"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel VerticalAlignment="Center">
+                                                            <Border Width="116" Height="76" CornerRadius="5" Background="{DynamicResource ThumbnailBrush}" ClipToBounds="True">
+                                                                <Grid>
+                                                                    <TextBlock Text="▶" FontSize="22" Foreground="{DynamicResource IconMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                    <Image Source="{Binding Videos[0].ThumbnailData, Converter={StaticResource ByteArrayToImageSourceConverter}}"
+                                                                           Stretch="UniformToFill"/>
+                                                                </Grid>
+                                                            </Border>
+                                                            <CheckBox Content="Selecionar"
+                                                                      IsChecked="{Binding Videos[0].IsSelected}"
+                                                                      IsEnabled="True"
+                                                                      FontSize="11"
+                                                                      VerticalContentAlignment="Center"
+                                                                      Margin="6,7,0,0"
+                                                                      ToolTip="Marque vários vídeos para deletar de uma vez"/>
+                                                            </StackPanel>
+                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                                                                <Border Style="{StaticResource SuggestedKeepBadge}" Tag="{Binding FirstAdvantages.IsSuggestedKeep}">
+                                                                    <TextBlock Text="Sugerido manter" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource SuccessTextBrush}"/>
+                                                                </Border>
+                                                                <TextBlock Text="{Binding Videos[0].FileName}"
+                                                                           ToolTip="{Binding Videos[0].FullPath}"
+                                                                           FontWeight="SemiBold"
+                                                                           FontSize="13"
+                                                                            Foreground="{DynamicResource PrimaryTextBrush}"
+                                                                           TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Text="{Binding Videos[0].Extension, StringFormat=Formato: {0}}"
+                                                                           FontSize="11"
+                                                                            Foreground="{DynamicResource MutedBrush}"
+                                                                           Margin="0,5,0,0"/>
+                                                                <TextBlock Text="{Binding Videos[0].Resolution, StringFormat=Resolução: {0}}" Style="{StaticResource ComparedDetail}" Tag="{Binding FirstAdvantages.HasBestResolution}"/>
+                                                                <TextBlock Text="{Binding Videos[0].FileSizeFormatted, StringFormat=Tamanho: {0}}" Style="{StaticResource ComparedDetail}" Tag="{Binding FirstAdvantages.HasLargestSize}"/>
+                                                                <TextBlock Text="{Binding Videos[0].DurationFormatted, StringFormat=Duração: {0}}" Style="{StaticResource ComparedDetail}" Tag="{Binding FirstAdvantages.HasLongestDuration}"/>
+                                                                <TextBlock Text="{Binding Videos[0].CreatedAtFormatted, StringFormat=Criado em: {0}}" TextWrapping="Wrap"
+                                                                           FontSize="11"
+                                                                           Foreground="{DynamicResource BodyTextBrush}"
+                                                                           Margin="0,3,0,0"/>
+                                                                <TextBlock Text="{Binding Videos[0].FolderPath, StringFormat=Local: {0}}"
+                                                                           ToolTip="{Binding Videos[0].FullPath}"
+                                                                           FontSize="11"
+                                                                           Foreground="{DynamicResource BodyTextBrush}"
+                                                                           TextTrimming="CharacterEllipsis"
+                                                                           Margin="0,3,0,0"/>
+                                                                <WrapPanel Margin="0,3,0,0">
+                                                                    <Button Content="Abrir arquivo"
+                                                                            Tag="{Binding Videos[0]}"
+                                                                            Click="OpenVideo_Click"
+                                                                            Height="26"
+                                                                            Padding="10,0"
+                                                                            FontSize="11"
+                                                                            Margin="0,3,6,0" ToolTip="Abrir no reprodutor padrão do Windows"/>
+                                                                    <Button Content="Copiar local"
+                                                                            Tag="{Binding Videos[0]}"
+                                                                            Click="CopyPath_Click"
+                                                                            Height="26"
+                                                                            Padding="10,0"
+                                                                            FontSize="11"
+                                                                            Margin="0,3,6,0"
+                                                                            ToolTip="Copiar o caminho completo do arquivo"/>
+                                                                    <Button Content="Deletar"
+                                                                            Tag="{Binding Videos[0]}"
+                                                                            Click="DeleteVideo_Click"
+                                                                            Height="26"
+                                                                            Padding="10,0"
+                                                                            FontSize="11"
+                                                                            Margin="0,3,0,0"
+                                                                            Background="{DynamicResource DangerBrush}"
+                                                                            Foreground="{DynamicResource DangerForegroundBrush}"
+                                                                            BorderBrush="{DynamicResource DangerBrush}"
+                                                                            ToolTip="Enviar este arquivo à Lixeira"/>
+                                                                </WrapPanel>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
+
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                        <TextBlock Text="SIMILARIDADE"
+                                                                   FontSize="9"
+                                                                   FontWeight="Bold"
+                                                                    Foreground="{DynamicResource MutedBrush}"
+                                                                   HorizontalAlignment="Center"/>
+                                                        <TextBlock Text="{Binding Similarity, StringFormat={}{0:P0}}"
+                                                                   FontSize="18"
+                                                                   FontWeight="Bold"
+                                                                    Foreground="{DynamicResource AccentBrush}"
+                                                                   HorizontalAlignment="Center"
+                                                                   Margin="0,4,0,0"/>
+                                                        <TextBlock Text="↔"
+                                                                   FontSize="18"
+                                                                    Foreground="{DynamicResource IconMutedBrush}"
+                                                                   HorizontalAlignment="Center"
+                                                                   Margin="0,2,0,0"/>
+                                                    </StackPanel>
+
+                                                    <Border Grid.Column="2"
+                                                            Background="{DynamicResource SurfaceBrush}"
+                                                             BorderBrush="{DynamicResource BorderBrush}"
+                                                            BorderThickness="1"
+                                                            CornerRadius="8"
+                                                            Padding="8">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="128"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel VerticalAlignment="Center">
+                                                            <Border Width="116" Height="76" CornerRadius="5" Background="{DynamicResource ThumbnailBrush}" ClipToBounds="True">
+                                                                <Grid>
+                                                                    <TextBlock Text="▶" FontSize="22" Foreground="{DynamicResource IconMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                    <Image Source="{Binding Videos[1].ThumbnailData, Converter={StaticResource ByteArrayToImageSourceConverter}}"
+                                                                           Stretch="UniformToFill"/>
+                                                                </Grid>
+                                                            </Border>
+                                                            <CheckBox Content="Selecionar"
+                                                                      IsChecked="{Binding Videos[1].IsSelected}"
+                                                                      IsEnabled="True"
+                                                                      FontSize="11"
+                                                                      VerticalContentAlignment="Center"
+                                                                      Margin="6,7,0,0"
+                                                                      ToolTip="Marque vários vídeos para deletar de uma vez"/>
+                                                            </StackPanel>
+                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                                                                <Border Style="{StaticResource SuggestedKeepBadge}" Tag="{Binding SecondAdvantages.IsSuggestedKeep}">
+                                                                    <TextBlock Text="Sugerido manter" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource SuccessTextBrush}"/>
+                                                                </Border>
+                                                                <TextBlock Text="{Binding Videos[1].FileName}"
+                                                                           ToolTip="{Binding Videos[1].FullPath}"
+                                                                           FontWeight="SemiBold"
+                                                                           FontSize="13"
+                                                                            Foreground="{DynamicResource PrimaryTextBrush}"
+                                                                           TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Text="{Binding Videos[1].Extension, StringFormat=Formato: {0}}"
+                                                                           FontSize="11"
+                                                                            Foreground="{DynamicResource MutedBrush}"
+                                                                           Margin="0,5,0,0"/>
+                                                                <TextBlock Text="{Binding Videos[1].Resolution, StringFormat=Resolução: {0}}" Style="{StaticResource ComparedDetail}" Tag="{Binding SecondAdvantages.HasBestResolution}"/>
+                                                                <TextBlock Text="{Binding Videos[1].FileSizeFormatted, StringFormat=Tamanho: {0}}" Style="{StaticResource ComparedDetail}" Tag="{Binding SecondAdvantages.HasLargestSize}"/>
+                                                                <TextBlock Text="{Binding Videos[1].DurationFormatted, StringFormat=Duração: {0}}" Style="{StaticResource ComparedDetail}" Tag="{Binding SecondAdvantages.HasLongestDuration}"/>
+                                                                <TextBlock Text="{Binding Videos[1].CreatedAtFormatted, StringFormat=Criado em: {0}}" TextWrapping="Wrap"
+                                                                           FontSize="11"
+                                                                           Foreground="{DynamicResource BodyTextBrush}"
+                                                                           Margin="0,3,0,0"/>
+                                                                <TextBlock Text="{Binding Videos[1].FolderPath, StringFormat=Local: {0}}"
+                                                                           ToolTip="{Binding Videos[1].FullPath}"
+                                                                           FontSize="11"
+                                                                           Foreground="{DynamicResource BodyTextBrush}"
+                                                                           TextTrimming="CharacterEllipsis"
+                                                                           Margin="0,3,0,0"/>
+                                                                <WrapPanel Margin="0,3,0,0">
+                                                                    <Button Content="Abrir arquivo"
+                                                                            Tag="{Binding Videos[1]}"
+                                                                            Click="OpenVideo_Click"
+                                                                            Height="26"
+                                                                            Padding="10,0"
+                                                                            FontSize="11"
+                                                                            Margin="0,3,6,0" ToolTip="Abrir no reprodutor padrão do Windows"/>
+                                                                    <Button Content="Copiar local"
+                                                                            Tag="{Binding Videos[1]}"
+                                                                            Click="CopyPath_Click"
+                                                                            Height="26"
+                                                                            Padding="10,0"
+                                                                            FontSize="11"
+                                                                            Margin="0,3,6,0"
+                                                                            ToolTip="Copiar o caminho completo do arquivo"/>
+                                                                    <Button Content="Deletar"
+                                                                            Tag="{Binding Videos[1]}"
+                                                                            Click="DeleteVideo_Click"
+                                                                            Height="26"
+                                                                            Padding="10,0"
+                                                                            FontSize="11"
+                                                                            Margin="0,3,0,0"
+                                                                            Background="{DynamicResource DangerBrush}"
+                                                                            Foreground="{DynamicResource DangerForegroundBrush}"
+                                                                            BorderBrush="{DynamicResource DangerBrush}"
+                                                                            ToolTip="Enviar este arquivo à Lixeira"/>
+                                                                </WrapPanel>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
+
+                                                    <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                                                                Orientation="Horizontal"
+                                                                HorizontalAlignment="Center"
+                                                                Margin="0,10,0,0">
+                                                        <TextBlock Text="Similaridade visual: " FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
+                                                        <TextBlock Text="{Binding VisualSimilarity, StringFormat={}{0:P1}}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,18,0"/>
+                                                        <TextBlock Text="Similaridade de áudio: " FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
+                                                        <TextBlock Text="{Binding AudioSimilarity, StringFormat={}{0:P1}}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                                    </StackPanel>
+
+                                                    <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="3"
+                                                            Content="Comparar vídeos"
+                                                            Width="148"
+                                                            VerticalAlignment="Center"
+                                                            Margin="12,0,0,0"
+                                                            Background="{DynamicResource AccentBrush}"
+                                                            Foreground="{DynamicResource ActionForegroundBrush}"
+                                                            BorderBrush="{DynamicResource AccentBrush}"
+                                                            Click="CompareVideos_Click"
+                                                            ToolTip="Abrir reprodução lado a lado"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <Border Background="{DynamicResource SurfaceBrush}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding DuplicateGroups.Count}" Value="0">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="440">
+                                        <TextBlock Text="Nenhum par suspeito encontrado"
+                                                   FontSize="17"
+                                                   FontWeight="SemiBold"
+                                                    Foreground="{DynamicResource SecondaryTextBrush}"
+                                                   HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Quando a análise identificar vídeos semelhantes, os pares aparecerão nesta lista."
+                                                   TextWrapping="Wrap"
+                                                   TextAlignment="Center"
+                                                   FontSize="13"
+                                                    Foreground="{DynamicResource MutedBrush}"
+                                                   Margin="0,8,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="14,12"
+                Margin="0,16,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0">
+                    <StackPanel Margin="0,0,0,7">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsProcessingCurrentFile}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding CurrentFileStatus}"
+                                   ToolTip="{Binding CurrentFileStatus}"
+                                    Foreground="{DynamicResource BodyTextBrush}"
+                                   FontSize="11"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <ProgressBar Value="{Binding CurrentFileProgress}"
+                                     Maximum="100"
+                                     Height="4"
+                                     Margin="0,4,0,0"
+                                      Foreground="{DynamicResource AccentBrush}"
+                                      Background="{DynamicResource ProgressTrackBrush}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatusMessage}"
+                               ToolTip="{Binding StatusMessage}"
+                                Foreground="{DynamicResource BodyTextBrush}"
+                               FontSize="12"
+                               TextTrimming="CharacterEllipsis"/>
+                    <ProgressBar Value="{Binding Progress}"
+                                 Maximum="100"
+                                 Height="5"
+                                 Margin="0,8,0,0"
+                                  Foreground="{DynamicResource AccentBrush}"
+                                  Background="{DynamicResource ProgressTrackBrush}"/>
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="Cancelar"
+                        Margin="0,0,10,0"
+                        IsEnabled="{Binding IsScanning}"
+                        Command="{Binding CancelScanCommand}"/>
+                <Button Grid.Column="2"
+                        Content="Iniciar análise"
+                         Background="{DynamicResource AccentBrush}"
+                         Foreground="{DynamicResource ActionForegroundBrush}"
+                         BorderBrush="{DynamicResource AccentBrush}"
+                        Command="{Binding StartScanCommand}">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template" Value="{StaticResource ThemedButtonTemplate}"/>
+                            <Setter Property="Height" Value="40"/>
+                            <Setter Property="Padding" Value="16,0"/>
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ActionForegroundBrush}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsScanning}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+        </Border>
+        </Grid>
+        </TabItem>
+        <TabItem Header="Upscale de vídeo" Style="{StaticResource MainTab}">
+            <views:UpscaleView x:Name="UpscaleTab"/>
+        </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

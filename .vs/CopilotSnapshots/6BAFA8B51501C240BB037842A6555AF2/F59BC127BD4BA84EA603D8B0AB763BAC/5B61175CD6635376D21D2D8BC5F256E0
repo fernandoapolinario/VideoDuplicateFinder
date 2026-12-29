@@ -1,0 +1,150 @@
+﻿using VideoDuplicateFinder.Models;
+using System.Text.Json;
+using System.IO;
+
+namespace VideoDuplicateFinder.Services;
+
+/// <summary>
+/// Cache service for video fingerprints to avoid reprocessing
+/// Stores fingerprints based on file hash and modification time
+/// </summary>
+public class FingerprintCacheService
+{
+    private readonly string _cacheDirectory;
+    private const string CacheFileName = "fingerprints_cache.json";
+
+    public FingerprintCacheService(string? cacheDir = null)
+    {
+        _cacheDirectory = cacheDir ?? Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "VideoDuplicateFinder",
+            "Cache");
+
+        Directory.CreateDirectory(_cacheDirectory);
+    }
+
+    /// <summary>
+    /// Get cached fingerprint if it exists and is still valid
+    /// </summary>
+    public VideoFingerprint? GetCachedFingerprint(VideoFile video)
+    {
+        try
+        {
+            var cacheFile = GetCacheFilePath();
+            if (!File.Exists(cacheFile))
+                return null;
+
+            var cacheData = File.ReadAllText(cacheFile);
+            var cache = JsonSerializer.Deserialize<Dictionary<string, CachedFingerprint>>(cacheData);
+
+            if (cache == null)
+                return null;
+
+            var key = GetCacheKey(video);
+            if (!cache.TryGetValue(key, out var cached))
+                return null;
+
+            // Validate cache entry is still valid
+            if (!File.Exists(video.FullPath))
+                return null;
+
+            var fileInfo = new FileInfo(video.FullPath);
+            if (fileInfo.LastWriteTime != cached.LastModified || fileInfo.Length != cached.FileSize)
+                return null;
+
+            return cached.Fingerprint;
+        }
+        catch
+        {
+            // Silently fail - cache is optional
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Cache a fingerprint for future use
+    /// </summary>
+    public void CacheFingerprint(VideoFile video, VideoFingerprint fingerprint)
+    {
+        try
+        {
+            var cacheFile = GetCacheFilePath();
+            var cache = new Dictionary<string, CachedFingerprint>();
+
+            // Load existing cache
+            if (File.Exists(cacheFile))
+            {
+                var cacheData = File.ReadAllText(cacheFile);
+                var existingCache = JsonSerializer.Deserialize<Dictionary<string, CachedFingerprint>>(cacheData);
+                if (existingCache != null)
+                    cache = existingCache;
+            }
+
+            var fileInfo = new FileInfo(video.FullPath);
+            var key = GetCacheKey(video);
+
+            cache[key] = new CachedFingerprint
+            {
+                Fingerprint = fingerprint,
+                FileSize = fileInfo.Length,
+                LastModified = fileInfo.LastWriteTime
+            };
+
+            // Save cache (limit to 1000 entries to prevent unbounded growth)
+            if (cache.Count > 1000)
+            {
+                var oldestEntries = cache
+                    .OrderBy(x => x.Value.LastModified)
+                    .Take(cache.Count - 500)
+                    .Select(x => x.Key)
+                    .ToList();
+
+                foreach (var oldKey in oldestEntries)
+                    cache.Remove(oldKey);
+            }
+
+            var options = new JsonSerializerOptions { WriteIndented = false };
+            var json = JsonSerializer.Serialize(cache, options);
+            File.WriteAllText(cacheFile, json);
+        }
+        catch
+        {
+            // Silently fail - cache is optional
+        }
+    }
+
+    /// <summary>
+    /// Clear all cached fingerprints
+    /// </summary>
+    public void ClearCache()
+    {
+        try
+        {
+            var cacheFile = GetCacheFilePath();
+            if (File.Exists(cacheFile))
+                File.Delete(cacheFile);
+        }
+        catch
+        {
+            // Silently fail
+        }
+    }
+
+    private string GetCacheFilePath()
+    {
+        return Path.Combine(_cacheDirectory, CacheFileName);
+    }
+
+    private static string GetCacheKey(VideoFile video)
+    {
+        // Use combination of path and size as key
+        return $"{video.FullPath}_{video.FileSize}";
+    }
+
+    private class CachedFingerprint
+    {
+        public VideoFingerprint Fingerprint { get; set; } = null!;
+        public long FileSize { get; set; }
+        public DateTime LastModified { get; set; }
+    }
+}

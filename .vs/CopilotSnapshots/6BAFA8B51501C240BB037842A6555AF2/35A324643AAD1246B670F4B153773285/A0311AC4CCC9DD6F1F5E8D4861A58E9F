@@ -1,0 +1,166 @@
+﻿
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+
+namespace VideoDuplicateFinder.Services;
+
+public class FrameExtractionService
+{
+    public async Task<List<byte[]>> ExtractFramesAsync(
+        string videoPath,
+        TimeSpan duration,
+        int frameCount = 12,
+        CancellationToken cancellationToken = default,
+        IProgress<double>? progress = null)
+    {
+        if (!File.Exists(videoPath))
+            throw new FileNotFoundException(
+                "Arquivo de vídeo não encontrado.", videoPath);
+
+        if (duration.TotalSeconds <= 0 || frameCount <= 0)
+            return new List<byte[]>();
+
+        string tempDirectory = Path.Combine(
+            Path.GetTempPath(),
+            $"VideoDuplicateFinder_{Guid.NewGuid():N}");
+
+        Directory.CreateDirectory(tempDirectory);
+
+        try
+        {
+            double fps = frameCount / duration.TotalSeconds;
+            double startTime = duration.TotalSeconds / (2 * frameCount);
+
+            string fpsValue = fps.ToString(
+                "0.########",
+                CultureInfo.InvariantCulture);
+
+            string startValue = startTime.ToString(
+                "0.########",
+                CultureInfo.InvariantCulture);
+
+            string filter =
+                $"fps={fpsValue}:start_time={startValue}," +
+                "scale=256:256:force_original_aspect_ratio=decrease";
+
+            string outputPattern = Path.Combine(
+                tempDirectory,
+                "frame_%03d.jpg");
+
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = "ffmpeg",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+
+            startInfo.ArgumentList.Add("-hide_banner");
+            startInfo.ArgumentList.Add("-loglevel");
+            startInfo.ArgumentList.Add("error");
+            startInfo.ArgumentList.Add("-progress");
+            startInfo.ArgumentList.Add("pipe:1");
+            startInfo.ArgumentList.Add("-nostats");
+            startInfo.ArgumentList.Add("-i");
+            startInfo.ArgumentList.Add(videoPath);
+            startInfo.ArgumentList.Add("-vf");
+            startInfo.ArgumentList.Add(filter);
+            startInfo.ArgumentList.Add("-frames:v");
+            startInfo.ArgumentList.Add(frameCount.ToString());
+            startInfo.ArgumentList.Add("-q:v");
+            startInfo.ArgumentList.Add("3");
+            startInfo.ArgumentList.Add(outputPattern);
+
+            using var process = new Process
+            {
+                StartInfo = startInfo
+            };
+
+            process.Start();
+
+            Task<string> errorTask =
+                process.StandardError.ReadToEndAsync();
+            Task progressTask = ReadProgressAsync(
+                process.StandardOutput,
+                frameCount,
+                progress);
+
+            try
+            {
+                await process.WaitForExitAsync(cancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                if (!process.HasExited)
+                    process.Kill(entireProcessTree: true);
+
+                await Task.WhenAll(errorTask, progressTask);
+                throw;
+            }
+
+            string error = await errorTask;
+            await progressTask;
+
+            if (process.ExitCode != 0)
+            {
+                throw new InvalidOperationException(
+                    $"Erro ao extrair frames: {error}");
+            }
+
+            var frames = new List<byte[]>();
+
+            foreach (string file in Directory.GetFiles(
+                tempDirectory, "frame_*.jpg").OrderBy(f => f))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                frames.Add(await File.ReadAllBytesAsync(
+                    file, cancellationToken));
+            }
+
+            return frames;
+        }
+        finally
+        {
+            try
+            {
+                if (Directory.Exists(tempDirectory))
+                    Directory.Delete(tempDirectory, true);
+            }
+            catch
+            {
+                // A limpeza temporária não deve interromper a análise.
+            }
+        }
+    }
+
+    private static async Task ReadProgressAsync(
+        StreamReader output,
+        int frameCount,
+        IProgress<double>? progress)
+    {
+        string? line;
+
+        while ((line = await output.ReadLineAsync()) is not null)
+        {
+            if (line.StartsWith("frame=", StringComparison.Ordinal) &&
+                int.TryParse(
+                    line.AsSpan("frame=".Length),
+                    NumberStyles.Integer,
+                    CultureInfo.InvariantCulture,
+                    out int framesProcessed))
+            {
+                progress?.Report(Math.Clamp(
+                    framesProcessed * 100.0 / frameCount,
+                    0,
+                    100));
+            }
+            else if (line.Equals("progress=end", StringComparison.Ordinal))
+            {
+                progress?.Report(100);
+            }
+        }
+    }
+}

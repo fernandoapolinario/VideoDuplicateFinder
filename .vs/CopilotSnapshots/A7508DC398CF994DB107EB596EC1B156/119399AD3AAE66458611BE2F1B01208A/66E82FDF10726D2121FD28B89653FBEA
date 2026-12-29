@@ -1,0 +1,69 @@
+﻿using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using VideoDuplicateFinder.Models;
+
+namespace VideoDuplicateFinder.Views;
+
+public partial class VideoComparisonWindow : Window
+{
+    public VideoComparisonWindow(DuplicateGroup group)
+    {
+        InitializeComponent();
+        DataContext = group;
+
+        var firstVideo = group.Videos[0];
+        var secondVideo = group.Videos[1];
+
+        VideoAName.Text = firstVideo.FileName;
+        VideoAInfo.Text = $"{firstVideo.FileSizeFormatted}  •  {firstVideo.DurationFormatted}  •  {firstVideo.Resolution}";
+        VideoBName.Text = secondVideo.FileName;
+        VideoBInfo.Text = $"{secondVideo.FileSizeFormatted}  •  {secondVideo.DurationFormatted}  •  {secondVideo.Resolution}";
+
+        SetVideoSource(VideoA, firstVideo.FullPath);
+        SetVideoSource(VideoB, secondVideo.FullPath);
+
+        Loaded += (_, _) => PlayBoth();
+    }
+
+    private void SetVideoSource(MediaElement player, string path)
+    {
+        if (File.Exists(path))
+        {
+            player.Source = new Uri(path, UriKind.Absolute);
+            return;
+        }
+
+        PlaybackStatus.Text = $"Arquivo não encontrado: {path}";
+    }
+
+    private void Play_Click(object sender, RoutedEventArgs e) => PlayBoth();
+
+    private void Pause_Click(object sender, RoutedEventArgs e)
+    {
+        VideoA.Pause();
+        VideoB.Pause();
+        PlaybackStatus.Text = "Reprodução pausada.";
+    }
+
+    private void Restart_Click(object sender, RoutedEventArgs e)
+    {
+        VideoA.Position = TimeSpan.Zero;
+        VideoB.Position = TimeSpan.Zero;
+        PlayBoth();
+    }
+
+    private void PlayBoth()
+    {
+        VideoA.Play();
+        VideoB.Play();
+        PlaybackStatus.Text = "Reproduzindo os dois vídeos.";
+    }
+
+    private void Video_MediaFailed(object sender, ExceptionRoutedEventArgs e)
+    {
+        PlaybackStatus.Text = $"Não foi possível reproduzir o vídeo: {e.ErrorException.Message}";
+    }
+
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
+}

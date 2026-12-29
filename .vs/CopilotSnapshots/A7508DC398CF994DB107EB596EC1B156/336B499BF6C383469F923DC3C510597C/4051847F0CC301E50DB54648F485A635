@@ -1,0 +1,28 @@
+﻿using System.Windows;
+using VideoDuplicateFinder.ViewModels;
+using Forms = System.Windows.Forms;
+
+namespace VideoDuplicateFinder;
+
+public partial class MainWindow : Window
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private void SelectFolder_Click(object sender, RoutedEventArgs e)
+    {
+        using var dialog = new Forms.FolderBrowserDialog();
+
+        dialog.Description = "Selecione a pasta que contém os vídeos";
+
+        if (dialog.ShowDialog() == Forms.DialogResult.OK)
+        {
+            if (DataContext is MainViewModel vm)
+            {
+                vm.SelectedFolder = dialog.SelectedPath;
+            }
+        }
+    }
+}

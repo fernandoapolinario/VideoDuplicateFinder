@@ -1,0 +1,59 @@
+﻿
+using VideoDuplicateFinder.Models;
+
+namespace VideoDuplicateFinder.Services;
+
+public class VideoFingerprintService
+{
+    private readonly FrameExtractionService _frameExtractor = new();
+
+    private readonly PerceptualHashService _hashService = new();
+
+    private readonly AudioFingerprintService _audioService = new();
+
+    public async Task<VideoFingerprint> GenerateAsync(
+        VideoFile video,
+        int frameCount = 12,
+        CancellationToken cancellationToken = default)
+    {
+        var fingerprint = new VideoFingerprint
+        {
+            VideoPath = video.FullPath,
+            Duration = video.Duration
+        };
+
+        // 1. Extração visual
+        var images = await _frameExtractor.ExtractFramesAsync(
+            video.FullPath,
+            video.Duration,
+            frameCount,
+            cancellationToken);
+
+        for (int i = 0; i < images.Count; i++)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            double position =
+                video.Duration.TotalSeconds *
+                (i + 0.5) / frameCount;
+
+            ulong hash = _hashService.ComputeHash(images[i]);
+
+            fingerprint.Frames.Add(new FrameFingerprint
+            {
+                PositionSeconds = position,
+                Hash = hash
+            });
+        }
+
+        // 2. Extração de áudio
+        cancellationToken.ThrowIfCancellationRequested();
+
+        fingerprint.AudioFingerprint =
+            await _audioService.GenerateAsync(
+                video.FullPath,
+                cancellationToken);
+
+        return fingerprint;
+    }
+}

@@ -1,0 +1,119 @@
+﻿
+using System.IO;
+using VideoDuplicateFinder.Models;
+
+namespace VideoDuplicateFinder.Services;
+
+public class VideoScannerService
+{
+    private readonly FFmpegService _ffmpegService = new();
+
+    private readonly HashSet<string> _supportedExtensions = new(
+        StringComparer.OrdinalIgnoreCase)
+    {
+        ".mp4",
+        ".mkv",
+        ".avi",
+        ".mov",
+        ".wmv",
+        ".flv",
+        ".webm",
+        ".m4v",
+        ".mpg",
+        ".mpeg",
+        ".ts",
+        ".mts",
+        ".m2ts",
+        ".3gp",
+        ".vob"
+    };
+
+    public async Task<List<VideoFile>> ScanFolderAsync(
+        string rootFolder,
+        bool includeSubfolders,
+        IProgress<(int Processed, int Total, string Current)>? progress,
+        CancellationToken cancellationToken)
+    {
+        var files = GetVideoFiles(rootFolder, includeSubfolders);
+
+        var results = new List<VideoFile>();
+
+        int processed = 0;
+
+        foreach (string file in files)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            try
+            {
+                var video = await _ffmpegService.GetVideoInfoAsync(
+                    file,
+                    cancellationToken);
+
+                results.Add(video);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception)
+            {
+                // Arquivos inválidos ou inacessíveis serão ignorados.
+            }
+
+            processed++;
+
+            progress?.Report((
+                processed,
+                files.Count,
+                Path.GetFileName(file)
+            ));
+        }
+
+        return results;
+    }
+
+    private List<string> GetVideoFiles(
+        string rootFolder,
+        bool includeSubfolders)
+    {
+        var files = new List<string>();
+
+        SearchDirectory(rootFolder, includeSubfolders, files);
+
+        return files;
+    }
+
+    private void SearchDirectory(
+        string directory,
+        bool includeSubfolders,
+        List<string> files)
+    {
+        try
+        {
+            foreach (string file in Directory.EnumerateFiles(directory))
+            {
+                if (_supportedExtensions.Contains(Path.GetExtension(file)))
+                {
+                    files.Add(file);
+                }
+            }
+
+            if (!includeSubfolders)
+                return;
+
+            foreach (string subdirectory in Directory.EnumerateDirectories(directory))
+            {
+                SearchDirectory(subdirectory, true, files);
+            }
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // Ignora diretórios sem permissão.
+        }
+        catch (IOException)
+        {
+            // Ignora diretórios indisponíveis.
+        }
+    }
+}

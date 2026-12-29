@@ -1,0 +1,157 @@
+﻿using System.Diagnostics;
+using System.Globalization;
+
+namespace VideoDuplicateFinder.Services;
+
+public sealed class FfmpegPreviewPlayer : IAsyncDisposable
+{
+    public const int FrameWidth = 640;
+    public const int FrameHeight = 360;
+    public const int FrameByteCount = FrameWidth * FrameHeight * 4;
+
+    private Process? _process;
+    private Task? _frameReader;
+    private Task<string>? _errorReader;
+    private int _generation;
+    private bool _disposed;
+
+    public event Action<byte[]>? FrameReady;
+
+    public event Action<string>? PlaybackFailed;
+
+    public async Task StartAsync(string videoPath, TimeSpan position, bool realtime)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        await StopAsync();
+
+        if (!File.Exists(videoPath))
+            throw new FileNotFoundException("Arquivo de vídeo não encontrado.", videoPath);
+
+        int generation = Volatile.Read(ref _generation);
+        var startInfo = new ProcessStartInfo
+        {
+            FileName = "ffmpeg",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+
+        startInfo.ArgumentList.Add("-hide_banner");
+        startInfo.ArgumentList.Add("-loglevel");
+        startInfo.ArgumentList.Add("error");
+        if (realtime)
+            startInfo.ArgumentList.Add("-re");
+        startInfo.ArgumentList.Add("-ss");
+        startInfo.ArgumentList.Add(Math.Max(0, position.TotalSeconds).ToString("0.###", CultureInfo.InvariantCulture));
+        startInfo.ArgumentList.Add("-i");
+        startInfo.ArgumentList.Add(videoPath);
+        startInfo.ArgumentList.Add("-an");
+        startInfo.ArgumentList.Add("-vf");
+        startInfo.ArgumentList.Add("fps=10,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,format=bgra");
+        if (!realtime)
+        {
+            startInfo.ArgumentList.Add("-frames:v");
+            startInfo.ArgumentList.Add("1");
+        }
+        startInfo.ArgumentList.Add("-pix_fmt");
+        startInfo.ArgumentList.Add("bgra");
+        startInfo.ArgumentList.Add("-f");
+        startInfo.ArgumentList.Add("rawvideo");
+        startInfo.ArgumentList.Add("pipe:1");
+
+        var process = new Process { StartInfo = startInfo };
+        process.Start();
+
+        _process = process;
+        _errorReader = process.StandardError.ReadToEndAsync();
+        _frameReader = ReadFramesAsync(process, _errorReader, generation);
+    }
+
+    public async Task StopAsync()
+    {
+        Interlocked.Increment(ref _generation);
+        var process = _process;
+        var frameReader = _frameReader;
+        var errorReader = _errorReader;
+        _process = null;
+        _frameReader = null;
+        _errorReader = null;
+
+        if (process is null)
+            return;
+
+        try
+        {
+            if (!process.HasExited)
+                process.Kill(entireProcessTree: true);
+        }
+        catch (InvalidOperationException)
+        {
+        }
+
+        await process.WaitForExitAsync();
+        if (frameReader is not null)
+            await frameReader;
+        if (errorReader is not null)
+            await errorReader;
+
+        process.Dispose();
+    }
+
+    private async Task ReadFramesAsync(
+        Process process,
+        Task<string> errorReader,
+        int generation)
+    {
+        try
+        {
+            var output = process.StandardOutput.BaseStream;
+            while (generation == Volatile.Read(ref _generation))
+            {
+                var frame = new byte[FrameByteCount];
+                int bytesRead = 0;
+                while (bytesRead < frame.Length)
+                {
+                    int count = await output.ReadAsync(frame.AsMemory(bytesRead));
+                    if (count == 0)
+                        break;
+                    bytesRead += count;
+                }
+
+                if (bytesRead == 0)
+                    break;
+                if (bytesRead != frame.Length)
+                    throw new InvalidDataException("O FFmpeg encerrou durante a leitura de um quadro.");
+
+                FrameReady?.Invoke(frame);
+            }
+
+            await process.WaitForExitAsync();
+            string error = _errorReader is not null
+                ? await _errorReader
+                : string.Empty;
+
+            if (generation == Volatile.Read(ref _generation) && process.ExitCode != 0)
+                PlaybackFailed?.Invoke(string.IsNullOrWhiteSpace(error)
+                    ? $"FFmpeg encerrou com código {process.ExitCode}."
+                    : error.Trim());
+        }
+        catch (IOException ex) when (generation != Volatile.Read(ref _generation))
+        {
+        }
+        catch (Exception ex) when (generation == Volatile.Read(ref _generation))
+        {
+            PlaybackFailed?.Invoke(ex.Message);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+            return;
+
+        await StopAsync();
+        _disposed = true;
+    }
+}

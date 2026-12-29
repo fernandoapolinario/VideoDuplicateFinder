@@ -1,0 +1,160 @@
+﻿using VideoDuplicateFinder.Models;
+using System.Text.Json;
+using System.IO;
+
+namespace VideoDuplicateFinder.Services;
+
+/// <summary>
+/// Cache service for video metadata to avoid re-scanning with FFmpeg
+/// </summary>
+public class VideoMetadataCacheService
+{
+    private readonly string _cacheDirectory;
+    private const string CacheFileName = "metadata_cache.json";
+
+    public VideoMetadataCacheService(string? cacheDir = null)
+    {
+        _cacheDirectory = cacheDir ?? Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "VideoDuplicateFinder",
+            "Cache");
+
+        Directory.CreateDirectory(_cacheDirectory);
+    }
+
+    /// <summary>
+    /// Get cached video metadata if it exists and is still valid
+    /// </summary>
+    public VideoFile? GetCachedMetadata(string filePath)
+    {
+        try
+        {
+            if (!File.Exists(filePath))
+                return null;
+
+            var cacheFile = GetCacheFilePath();
+            if (!File.Exists(cacheFile))
+                return null;
+
+            var cacheData = File.ReadAllText(cacheFile);
+            var cache = JsonSerializer.Deserialize<Dictionary<string, CachedMetadata>>(cacheData);
+
+            if (cache == null)
+                return null;
+
+            var key = GetCacheKey(filePath);
+            if (!cache.TryGetValue(key, out var cached))
+                return null;
+
+            var fileInfo = new FileInfo(filePath);
+
+            // Validate cache: check if file hasn't changed
+            if (fileInfo.LastWriteTime != cached.LastModified || fileInfo.Length != cached.FileSize)
+                return null;
+
+            return cached.VideoFile;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Cache video metadata for future use
+    /// </summary>
+    public void CacheMetadata(VideoFile video)
+    {
+        try
+        {
+            if (!File.Exists(video.FullPath))
+                return;
+
+            var cacheFile = GetCacheFilePath();
+            var cache = new Dictionary<string, CachedMetadata>();
+
+            // Load existing cache
+            if (File.Exists(cacheFile))
+            {
+                var cacheData = File.ReadAllText(cacheFile);
+                var existingCache = JsonSerializer.Deserialize<Dictionary<string, CachedMetadata>>(cacheData);
+                if (existingCache != null)
+                    cache = existingCache;
+            }
+
+            var fileInfo = new FileInfo(video.FullPath);
+            var key = GetCacheKey(video.FullPath);
+
+            cache[key] = new CachedMetadata
+            {
+                VideoFile = video,
+                FileSize = fileInfo.Length,
+                LastModified = fileInfo.LastWriteTime
+            };
+
+            // Keep cache size reasonable (limit to 500 entries)
+            if (cache.Count > 500)
+            {
+                var oldestEntries = cache
+                    .OrderBy(x => x.Value.LastModified)
+                    .Take(cache.Count - 300)
+                    .Select(x => x.Key)
+                    .ToList();
+
+                foreach (var oldKey in oldestEntries)
+                    cache.Remove(oldKey);
+            }
+
+            var options = new JsonSerializerOptions { WriteIndented = false };
+            var json = JsonSerializer.Serialize(cache, options);
+            File.WriteAllText(cacheFile, json);
+        }
+        catch
+        {
+            // Silently fail - cache is optional
+        }
+    }
+
+    /// <summary>
+    /// Clear all cached metadata
+    /// </summary>
+    public void ClearCache()
+    {
+        try
+        {
+            var cacheFile = GetCacheFilePath();
+            if (File.Exists(cacheFile))
+                File.Delete(cacheFile);
+        }
+        catch
+        {
+            // Silently fail
+        }
+    }
+
+    private string GetCacheFilePath()
+    {
+        return Path.Combine(_cacheDirectory, CacheFileName);
+    }
+
+    private static string GetCacheKey(string filePath)
+    {
+        // Use combination of path and size as key
+        try
+        {
+            var fileInfo = new FileInfo(filePath);
+            return $"{filePath}_{fileInfo.Length}";
+        }
+        catch
+        {
+            return filePath;
+        }
+    }
+
+    private class CachedMetadata
+    {
+        public VideoFile VideoFile { get; set; } = null!;
+        public long FileSize { get; set; }
+        public DateTime LastModified { get; set; }
+    }
+}
